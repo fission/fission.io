@@ -219,16 +219,6 @@
 	input[type="search"] {
 		flex: 1 1 16rem;
 		min-width: 12rem;
-	}
-
-	select {
-		flex: 0 0 auto;
-		width: auto;
-		min-width: 11rem;
-	}
-
-	input[type="search"],
-	select {
 		min-height: 44px;
 		border: 1px solid #cbd5e1;
 		border-radius: 6px;
@@ -239,6 +229,46 @@
 			border-color: #1856bb;
 			box-shadow: 0 0 0 0.15rem rgba(45, 112, 222, 0.15);
 		}
+	}
+}
+
+.catalog-facets {
+	flex-basis: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.375rem;
+	margin: 0;
+
+	legend {
+		width: 6rem;
+		margin: 0;
+		font-size: 0.9375rem;
+		font-weight: 700;
+	}
+
+	span {
+		display: block;
+		padding: 0.375rem 0.75rem;
+		border: 1px solid #cbd5e1;
+		border-radius: 2rem;
+		font-size: 0.875rem;
+		color: #1c4fa8;
+		cursor: pointer;
+	}
+
+	label:hover span { background: #e8f0fe; }
+	input:checked + span {
+		color: white;
+		background: #291661;
+		border-color: #291661;
+	}
+	input:focus-visible + span {
+		outline: 3px solid #1856bb;
+		outline-offset: 2px;
+	}
+	@media (max-width: 575px) {
+		legend { width: 100%; }
 	}
 }
 
