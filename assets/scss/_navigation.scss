@@ -1,0 +1,88 @@
+.td-navbar {
+  --td-navbar-bg-color: #291661;
+  --td-navbar-border-bottom: none;
+  --bs-navbar-color: #eeeaff;
+  padding: 0;
+
+  .td-navbar-container {
+    gap: 1rem;
+    padding-inline: 1.5rem;
+  }
+
+  .td-navbar__main { min-width: 0; }
+  .td-navbar__main:not(.td-navbar-nav-scroll--indicator) .scroll-indicator { display: none; }
+  .navbar-brand { margin: 0; }
+  .navbar-nav { margin-inline-start: auto; }
+  .nav-link {
+    color: #eeeaff;
+    font-weight: 700;
+    &:hover, &.active {
+      color: white;
+      text-decoration: underline;
+      text-underline-offset: 0.4em;
+      text-decoration-color: #cdbbff;
+    }
+  }
+
+  .scroll-indicator {
+    background: none;
+    color: white;
+    border: none;
+    padding: 0;
+    &:not(.visible) { visibility: hidden; }
+  }
+
+  .td-navbar__search { min-width: 3rem; }
+  .DocSearch-Button { margin: 0; }
+
+  @media (min-width: 1100px) {
+    .nav-item { font-size: 1.12rem; padding-inline-end: 1.25rem; }
+    .nav-item:last-child {
+      padding-inline: 1.25rem 0;
+      border-inline-start: 1px solid #ffffff50;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .td-navbar-container, .td-navbar-container.navbar-is-overflowing {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0;
+      padding: 0.4rem 1rem 0;
+    }
+    .td-navbar__main { grid-area: 2 / 1 / 3 / -1; }
+    .navbar-nav { margin: auto; }
+    .nav-item:last-child { display: none; }
+    .navbar-nav .nav-link { padding-inline: 0.45rem; }
+    .navbar-brand img { width: 102px; height: auto; }
+    .nav-link { padding-block: 0.75rem; }
+  }
+}
+
+// Docsy offsets the sidebar by 15px. Use the actual Bootstrap gutter on phones.
+@media (max-width: 767.98px) {
+  .td-sidebar-nav { margin-inline: calc(-0.5 * var(--bs-gutter-x)); }
+}
+
+// The navbar includes search at every width. Keep Docsy's section toggle on phones.
+#content-mobile {
+  .td-sidebar__search { padding-block: 0.25rem; }
+  .td-search { display: none; }
+  .td-sidebar__toggle {
+    width: auto;
+    margin: 0;
+    min-height: 44px;
+    text-decoration: none;
+    &::after { content: " Sections"; }
+  }
+  @media (min-width: 768px) { display: none; }
+}
+
+.td-content {
+  line-height: 1.65;
+  a { text-underline-offset: 0.16em; }
+  .notice { padding: 0.8rem 1rem; color: $primary; }
+  .notice > :last-child { margin-bottom: 0; }
+  .highlight > pre { border-radius: 0.5rem; }
+  .highlight pre button.td-click-to-copy { color: #526177; }
+}

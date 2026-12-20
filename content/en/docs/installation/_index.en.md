@@ -1,20 +1,19 @@
 ---
-title: "Installing Fission"
+title: "Install Fission on Kubernetes"
 linkTitle: Installation
 weight: 4
 description: >
-  Installation guide for Fission installation
+  Install Fission with Helm, configure the CLI and verify your Kubernetes deployment with a test function.
 ---
-**This guide installs Fission on a Kubernetes cluster, from prerequisites to your first running function.**
+
+For a first local deployment, use the [quickstart](/docs/getting-started/).
+If you have a cluster, kubectl and Helm, [start the installation](#install-fission).
 
 ## Prerequisites
 
-First, let's ensure you have the [Kubernetes CLI](https://kubernetes.io/docs/reference/kubectl/overview/) and [Helm](https://helm.sh/docs/intro/install/) installed and ready along with a [Kubernetes Cluster](https://kubernetes.io/docs/setup/).
-If you already have Helm, [skip ahead to the fission install](#install-fission).
-
 ### Kubernetes Cluster
 
-If you don't have a Kubernetes cluster, [here's a official guide to set one up](https://kubernetes.io/docs/setup/).
+[Set up a cluster](https://kubernetes.io/docs/setup/) if you do not have one.
 
 {{% notice info %}}
 Fission {{< release-version >}} requires Kubernetes **1.32 or higher**.
@@ -23,9 +22,7 @@ The Helm chart enforces this through its `kubeVersion` constraint and the runtim
 
 ### Kubectl
 
-Kubectl is a command line interface for running commands against Kubernetes clusters, visit [kubectl docs](https://kubernetes.io/docs/tasks/tools/#kubectl) to see how to install it.
-
-Next, ensure you have access to a cluster. Do this by using kubectl to check your Kubernetes version:
+[Install kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl) and check that it can reach your cluster.
 
 ```console
 kubectl version
@@ -33,16 +30,8 @@ kubectl version
 
 ### Helm
 
-Helm is an installer for Kubernetes. If you already use helm, [skip to the next section](#install-fission).
-
-If you cannot use Helm, there is an alternative installation method possible; see [installing without Helm](#without-helm).
-
-To install helm, first you'll need the helm CLI. Visit [here](https://helm.sh/docs/intro/install/) to see how to install it.
-
-{{% notice info %}}
-Fission is installed with Helm **v3**.
-If you already have Helm v3, skip ahead to [Install Fission](#install-fission).
-{{% /notice %}}
+[Install Helm v3](https://helm.sh/docs/intro/install/) to use the Fission chart.
+If you cannot use Helm, follow the [installation instructions without Helm](#without-helm).
 
 ## Install Fission
 
@@ -83,10 +72,10 @@ helm show values fission-charts/fission-all
 See [Fission on ArtifactHub](https://artifacthub.io/packages/helm/fission-charts/fission-all) for the supported chart values.
 {{% /notice %}}
 
-{{< tabs "fission-install" >}}
-{{< tab "GKE, AKS, EKS" >}}
+{{< tabpane text=true >}}
+{{% tab "GKE, AKS, EKS" %}}
 
-See [how to add token to kubeconfig]({{% ref "../trouble-shooting/setup/kubernetes.md" %}}#kubeconfig-for-connecting-to-cluster) if you're not able to connect to cluster.
+If you cannot connect to your cluster, [check your kubeconfig](/docs/trouble-shooting/setup/kubernetes/#connecting-to-the-cluster-kubeconfig).
 
 ```sh
 export FISSION_NAMESPACE="fission"
@@ -97,8 +86,8 @@ helm repo update
 helm install --version {{% chart-version %}} --namespace $FISSION_NAMESPACE fission fission-charts/fission-all
 ```
 
-{{< /tab >}}
-{{< tab "Minikube, Docker Desktop, Kind" >}}
+{{% /tab %}}
+{{% tab "Minikube, Docker Desktop, Kind" %}}
 
 ```sh
 export FISSION_NAMESPACE="fission"
@@ -111,8 +100,8 @@ helm install --version {{% chart-version %}} --namespace $FISSION_NAMESPACE fiss
   fission-charts/fission-all
 ```
 
-{{< /tab >}}
-{{< tab "OpenShift without LoadBalancer" >}}
+{{% /tab %}}
+{{% tab "OpenShift without LoadBalancer" %}}
 
 ```sh
 export FISSION_NAMESPACE="fission"
@@ -125,8 +114,8 @@ helm install --version {{% chart-version %}} --namespace $FISSION_NAMESPACE fiss
   fission-charts/fission-all
 ```
 
-{{< /tab >}}
-{{< tab "OpenShift" >}}
+{{% /tab %}}
+{{% tab "OpenShift" %}}
 
 ```sh
 export FISSION_NAMESPACE="fission"
@@ -139,8 +128,8 @@ helm install --version {{% chart-version %}} --namespace $FISSION_NAMESPACE fiss
     fission-charts/fission-all
 ```
 
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 
 ### Without helm
@@ -155,8 +144,8 @@ To install into another namespace, use `helm`, or generate the YAML first with `
 
 Choose _one_ of the following commands to run:
 
-{{< tabs "fission-install-without-helm" >}}
-{{< tab "Basic with LoadBalancer" >}}
+{{< tabpane text=true >}}
+{{% tab "Basic with LoadBalancer" %}}
 
 ```bash
 kubectl create -k "github.com/fission/fission/crds/v1?ref={{% release-version %}}"
@@ -167,8 +156,8 @@ kubectl apply -f https://github.com/fission/fission/releases/download/{{% releas
 kubectl config set-context --current --namespace=default #to change context to default namespace after installation
 ```
 
-{{< /tab >}}
-{{< tab "Minikube, Docker Desktop, Kind" >}}
+{{% /tab %}}
+{{% tab "Minikube, Docker Desktop, Kind" %}}
 
 ```bash
 kubectl create -k "github.com/fission/fission/crds/v1?ref={{% release-version %}}"
@@ -179,8 +168,8 @@ kubectl apply -f https://github.com/fission/fission/releases/download/{{% releas
 kubectl config set-context --current --namespace=default #to change context to default namespace after installation
 ```
 
-{{< /tab >}}
-{{< tab "OpenShift" >}}
+{{% /tab %}}
+{{% tab "OpenShift" %}}
 
 ```bash
 kubectl create -k "github.com/fission/fission/crds/v1?ref={{% release-version %}}"
@@ -191,8 +180,8 @@ kubectl apply -f https://github.com/fission/fission/releases/download/{{% releas
 kubectl config set-context --current --namespace=default #to change context to default namespace after installation
 ```
 
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 ## Install Fission CLI
 
@@ -203,8 +192,8 @@ See the [Fission CLI reference]({{< ref "fission-cli" >}}) for more.
 Pick the asset that matches your CPU architecture: use `arm64` on Apple Silicon Macs and ARM Linux, `amd64` on Intel/AMD.
 {{% /notice %}}
 
-{{< tabs "fission-cli-install" >}}
-{{< tab "MacOS" >}}
+{{< tabpane text=true >}}
+{{% tab "macOS" %}}
 
 ```bash
 # Apple Silicon (M1/M2/M3)
@@ -216,8 +205,8 @@ curl -Lo fission https://github.com/fission/fission/releases/download/{{% releas
     && chmod +x fission && sudo mv fission /usr/local/bin/
 ```
 
-{{< /tab >}}
-{{< tab "Linux" >}}
+{{% /tab %}}
+{{% tab "Linux" %}}
 
 ```bash
 # amd64
@@ -229,15 +218,15 @@ curl -Lo fission https://github.com/fission/fission/releases/download/{{% releas
     && chmod +x fission && sudo mv fission /usr/local/bin/
 ```
 
-{{< /tab >}}
-{{< tab "NixOS" >}}
+{{% /tab %}}
+{{% tab "NixOS" %}}
 
 ```sh
 nix-env -iA nixos.fission
 ```
 
-{{< /tab >}}
-{{< tab "Windows" >}}
+{{% /tab %}}
+{{% tab "Windows" %}}
 On Windows you can install the CLI with [Scoop](https://scoop.sh/):
 
 ```powershell
@@ -245,8 +234,8 @@ scoop install fission-cli
 ```
 
 Alternatively, you can use the Linux binary on WSL, or download this windows executable: [fission.exe](https://github.com/fission/fission/releases/download/{{% release-version %}}/fission-{{% release-version %}}-windows-amd64.exe)
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 
 ## Verify fission installation
@@ -311,9 +300,9 @@ To verify the namespaces the executor is monitoring, inspect the `FISSION_RESOUR
 You can pass `--namespace` or `-n` flag to `fission` CLI to specify the namespace for the function or environment.
 {{% /notice %}}
 
-{{< tabs "Run Fission Function" >}}
+{{< tabpane text=true >}}
 
-{{< tab "Node.js function" >}}
+{{% tab "Node.js function" %}}
 
 ```sh
 # Add the stock NodeJS env to your Fission deployment
@@ -330,8 +319,8 @@ $ fission function test --name hello-js
 Hello, world!
 ```
 
-{{< /tab >}}
-{{< tab "Python function" >}}
+{{% /tab %}}
+{{% tab "Python function" %}}
 
 ```sh
 # Add the stock Python env to your Fission deployment
@@ -348,8 +337,8 @@ $ fission function test --name hello-py
 Hello, world!
 ```
 
-{{< /tab >}}
-{{< tab "Go function" >}}
+{{% /tab %}}
+{{% tab "Go function" %}}
 
 ```sh
 # Add the stock Go env to your Fission deployment
@@ -370,8 +359,8 @@ $ fission function test --name hello-go
 Hello, world!
 ```
 
-{{< /tab >}}
-{{< tab "Java function" >}}
+{{% /tab %}}
+{{% tab "Java function" %}}
 
 ```sh
 # Add the stock Java env to your Fission deployment
@@ -399,8 +388,8 @@ $ fission function test --name hello-java
 Hello World!
 ```
 
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 For more language tutorials, visit [Language]({{< ref "../usage/languages/" >}}).
 

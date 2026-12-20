@@ -7,7 +7,8 @@ description: Use when adding or refreshing a function example on the fission.io 
 
 ## Overview
 
-`/examples/` is a client-rendered catalog page: the HTML in `content/en/examples/_index.html` inlines JSON from `static/data/examples.json` via `{{< readfile >}}` and renders cards with vanilla JS.
+Hugo renders `/examples/` from `static/data/examples.json` with `layouts/shortcodes/catalog.html`.
+The browser filters the existing cards with `assets/js/catalog.js`.
 **Adding an example is a data + logo change — never edit the page markup to add an entry.**
 
 ## `examples.json` schema
@@ -42,7 +43,7 @@ Key points:
 Use the `optimize-svg` skill for logo SVG optimization.
 Place the optimized file at `static/images/lang-logo/<name>-logo.svg`.
 If a suitable logo is unavailable, omit the `logo` field — the page falls back to `misc-logo.svg`.
-Card styling (`.example-card*`) lives in `assets/scss/_variables_project.scss` — see `.claude/resources/design-system.md`.
+Card styling (`.example-card*`) lives in `assets/scss/_styles_project.scss` — see `.claude/resources/design-system.md`.
 
 ## Verify
 

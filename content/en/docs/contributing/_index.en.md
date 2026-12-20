@@ -72,8 +72,8 @@ This is the authoritative contributor guide.
 The repository ships a Skaffold configuration with a `kind` profile for local clusters.
 The general flow is: build the binaries, create the CRDs, then let Skaffold build images and deploy the Helm chart.
 
-{{< tabs >}}
-{{< tab "Kind cluster" >}}
+{{< tabpane text=true >}}
+{{% tab "Kind cluster" %}}
 
 ```console
 kind create cluster
@@ -90,8 +90,8 @@ make skaffold-prebuild
 skaffold run -p kind
 ```
 
-{{< /tab >}}
-{{< tab "Cloud cluster (GKE/EKS/AKS)" >}}
+{{% /tab %}}
+{{% tab "Cloud cluster (GKE/EKS/AKS)" %}}
 
 Point your kubecontext at the target cluster, set your image registry, then run Skaffold:
 
@@ -100,8 +100,8 @@ skaffold config set default-repo <your-registry>   # e.g. your Docker Hub handle
 skaffold run
 ```
 
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 {{% notice info %}}
 Skaffold no longer passes `--force`, which previously caused redeploy issues.

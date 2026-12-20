@@ -1,8 +1,9 @@
 ---
-title: "Triggers"
+title: "Configure function triggers"
+linkTitle: "Triggers"
 weight: 20
 description: >
-  Bind events to function invocations
+  Connect a Fission function to an HTTP route, a cron schedule, a message queue or a Kubernetes watch.
 ---
 
 A **trigger binds an event source to a function**, so that the function runs whenever the event occurs.

@@ -5,19 +5,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 Source for [fission.io](https://fission.io), the marketing/docs site for the Fission serverless platform.
-It is a [Hugo](https://gohugo.io) static site using the [Docsy](https://github.com/google/docsy) theme, deployed to Netlify.
+It is a [Hugo](https://gohugo.io) static site using the [Docsy](https://github.com/docsy/docsy) theme, deployed to Netlify.
 This repo contains **no Fission product code** — that lives at https://github.com/fission/fission.
 Work here is almost always content edits (Markdown under `content/en/`), template/asset tweaks (`layouts/`, `assets/scss/`, `static/`), or release-version bumps in `config.toml`.
 
 ## Build, serve, and deploy
 
-- `npm install` — install PostCSS toolchain (autoprefixer for the Docsy theme).
-- `hugo server` — local preview on http://localhost:1313/.
-- `./build.sh` — what Netlify runs (`hugo --minify --printPathWarnings --gc`).
-- Netlify pins the exact `HUGO_VERSION` (extended) and `GO_VERSION` in `netlify.toml` — treat that file as the source of truth and match it locally; Hugo behavior differs across versions, so don't assume the latest works.
-- **Local Homebrew Hugo breaks this build.** Hugo 0.158+ wraps the PostCSS pipeline in Node's permission model with a restricted filesystem scope, so `hugo --minify` hangs/fails. Use the `netlify.toml`-pinned Hugo (not the Homebrew one); see the `verify-hugo-docsy-build` skill.
-- The Docsy theme is pulled as a **Hugo Module** via `go.mod` (`github.com/google/docsy`), not a git submodule.
-The `.gitmodules` file is empty and the `git submodule update` line in `CONTRIBUTING.md` is stale — ignore it.
+- `npm ci` installs Dart Sass, the local Lato font, Bootstrap, and Font Awesome.
+- `npm run serve` starts the local preview on http://localhost:1313/.
+- `./build.sh` runs the production build with the versions from `netlify.toml` and `.nvmrc`.
+- Docsy is a Hugo Module (`github.com/docsy/docsy/theme`).
+After a theme update, run `hugo mod tidy`, `hugo mod npm pack`, then `npm install` to refresh the npm workspace and lockfile.
 - There are no unit tests. CI (`.github/workflows/main.yml`) runs reviewdog misspell + languagetool on changed `*.md` files only.
 
 ## Content architecture
@@ -27,7 +25,7 @@ All site content is under `content/en/` (single language, `defaultContentLanguag
 - `docs/` — versioned product documentation (architecture, concepts, installation, usage, reference, releases, trouble-shooting, contributing).
 - `blog/` — blog posts; permalink scheme is `/blog/:slug/` (set in `config.toml` `[permalinks]`).
 - `environments/`, `examples/`, `support/`, `author/` — top-level sections wired into the main menu in `config.toml`.
-- `_index.html` is the landing page; its content blocks (What's New cards, hero, community) are **hardcoded in that file** — the `[[params.whatsnew]]` block in `config.toml` is not referenced by any layout, so update both to keep them in sync but edit the HTML to change what renders.
+- The landing page in `content/en/_index.html` links to the current release with the `release-version` shortcode.
 
 Authoring conventions worth knowing:
 
@@ -36,7 +34,8 @@ Authoring conventions worth knowing:
   - `{{< release-version >}}` → emits `params.release_version` (e.g. `v1.22.0`)
   - `{{< chart-version >}}` → emits `params.chart_version` (e.g. `1.22.1`)
   Both are defined in `config.toml` and rendered by `layouts/shortcodes/release-version.html` and `chart-version.html`.
-- Other custom shortcodes live in `layouts/shortcodes/` (`tabs`, `tab`, `notice`, `img`, `readfile`, `relref`).
+- Other custom shortcodes live in `layouts/shortcodes/` (`catalog`, `imgproc`, `notice`, `img`, `readfile`, `relref`).
+- Use Docsy’s `tabpane text=true` with Markdown `tab` children for tabbed instructions.
 - `[markup.goldmark.renderer] unsafe = true` is set, so raw HTML in Markdown renders — this is intentional for the Docsy templates.
 
 ## Release bumps
@@ -53,7 +52,7 @@ Don't assume they move together.
 
 Strict authoring rules (absolute URLs not `relref`, version shortcodes not literals, lazy-loaded images with dimensions, no inline styles) and the visual language are documented in `.claude/resources/`:
 
-- [design-system.md](.claude/resources/design-system.md) — palette, card pattern, SCSS namespaces in `_variables_project.scss`, Bootstrap 5 gotchas, image/SVG rules.
+- [design-system.md](.claude/resources/design-system.md) — palette, card pattern, SCSS namespaces in `_styles_project.scss`, Bootstrap 5 gotchas, image/SVG rules.
 - [page-patterns.md](.claude/resources/page-patterns.md) — docs nav order, page skeletons, catalog/blog/homepage/support structures and their traps.
 - [seo.md](.claude/resources/seo.md) — required front-matter descriptions, JSON-LD partial, llms.txt + markdown-mirror outputs, title/heading conventions.
 - [mermaid-diagrams.md](.claude/resources/mermaid-diagrams.md) — the fission diagram palette and styling hooks (generic mermaid mechanics live in the `author-mermaid-docsy-diagram` skill).

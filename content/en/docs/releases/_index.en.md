@@ -1,7 +1,7 @@
 ---
-title: "Release Highlights"
+title: "Release notes and upgrade guides"
 linkTitle: Release Highlights
 weight: 70
 description: >
-  Highlight for release 
+  Find release notes, upgrade instructions and changes to Kubernetes support for each version of Fission.
 ---

@@ -1,6 +1,6 @@
 ---
 name: cut-fission-release
-description: Use when preparing fission.io docs for a new Fission release (e.g. "new release v1.X.0", "create release notes page", "prepare for release"). Orchestrates the config.toml bump, release-notes page, compatibility matrix, What's New card, reference-doc regen, and the single-branch PR.
+description: Use when preparing fission.io docs for a new Fission release (e.g. "new release v1.X.0", "create release notes page", "prepare for release"). Orchestrates the config.toml bump, release-notes page, compatibility matrix, homepage release links, reference-doc regen, and the single-branch PR.
 ---
 
 # Cut Fission Release
@@ -21,7 +21,7 @@ Version values are decoupled: `release_version` (app, e.g. `v1.24.0`) and `chart
 | `content/en/docs/releases/vX.Y.Z.md` | New release-notes page (see weight rule below) |
 | `content/en/docs/installation/upgrade.md` | New "Upgrade to X.Y.x release" section **only if** the release has breaking/behavioral changes |
 | `content/en/docs/installation/compatibility.md` | Add a literal row for the **previous** release; update the top shortcode row's columns for the new one (see step 5) |
-| `content/en/_index.html` | Replace a What's New card with the release announcement (see step 6) |
+| `content/en/_index.html` | Verify the generated release links (see step 6) |
 | `content/en/docs/reference/fission-cli/*`, `crd-reference.md` | Regenerated from the new `fission` binary **only if** the CLI/CRDs changed (run `regen-fission-reference-docs` skill) |
 | `static/data/environments.json` | Refresh via the `update-environments-catalog` skill **only if** environment images changed with the release |
 
@@ -117,11 +117,10 @@ The **top row of each uses `{{< release-version >}}`**, so after the config.toml
 gh api "repos/fission/fission/contents/go.mod?ref=vX.Y.0" -q .content | base64 -d | grep -E 'k8s.io/api |keda'
 ```
 
-### 6. Homepage What's New card
+### 6. Homepage release links
 
-The landing page announces releases in the "What's New" cards, which are **hardcoded in `content/en/_index.html`** (~line 333) — the `[[params.whatsnew]]` block in `config.toml` is not referenced by any layout, but keep it in sync anyway.
-
-Replace the stalest card with a `RELEASE`-badged card: heading "Announcing Fission vX.Y.Z", a one-sentence summary of the headline changes, and a `hero-mid` button linking `/docs/releases/vX.Y.Z/`.
+The `release-version` shortcode supplies the version in both links on `content/en/_index.html`.
+After the build, check that both links open the new release notes.
 
 ### 7. Reference docs (CLI/CRD), if changed
 
@@ -143,7 +142,7 @@ If there is an already-open related PR (environments refresh, reference-doc upda
 
 ```bash
 git switch -c docs-vX.Y.0
-git add config.toml content/en/_index.html content/en/docs/releases/vX.Y.Z.md \
+git add -- config.toml content/en/docs/releases/vX.Y.Z.md \
   content/en/docs/installation/upgrade.md content/en/docs/installation/compatibility.md \
   content/en/docs/reference/
 git commit   # message: "Doc changes vX.Y.0"
@@ -175,7 +174,6 @@ The only acceptable RFC mentions are inside the verbatim "What's Changed" PR-tit
 | Assumed `chart_version == release_version` | Wrong chart version published in docs | Read `Chart.yaml` `version` at the tag |
 | Bumped only `release_version` | `{{< chart-version >}}` still shows the old chart | Bump both in `config.toml` |
 | Forgot the compatibility matrix | Top (shortcode) row shows the new version with the *old* release's K8s/KEDA data | Add literal row for previous release; update top-row columns (step 5) |
-| Edited only `[[params.whatsnew]]` in config.toml | Homepage still shows the old card | The cards are hardcoded in `content/en/_index.html`; edit there (step 6) |
 
 ## Red Flags — Stop
 

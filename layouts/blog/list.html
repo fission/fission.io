@@ -4,15 +4,9 @@
 <h1>{{ .Title }}</h1>
 {{ with .Content }}{{ . }}{{ end -}}
 </div>
-{{ if (and .Parent .Parent.IsHome) -}}
-  {{ $.Scratch.Set "blog-pages" (where .Site.RegularPages "Section" .Section) -}}
-{{ else -}}
-  {{ $.Scratch.Set "blog-pages" .Pages -}}
-{{ end -}}
-
 {{ if .Pages -}}
 <div class="td-blog-posts">
-  {{ $pager := .Paginate (( $.Scratch.Get "blog-pages").GroupByDate "2006" ) -}}
+  {{ $pager := .Paginate (partial "blog-pager.html" .) -}}
   {{ range $pager.PageGroups -}}
   <h2 class="blog-list__year">{{ T "post_posts_in" }} {{ .Key }}</h2>
   <div class="row g-4 mb-4">
@@ -39,7 +33,7 @@
             {{- with .Params.author }} &middot; {{ . | markdownify }}{{ end }} &middot; {{ .ReadingTime }} min read
             {{- range first 1 .Params.categories }} <span class="blog-card__category">{{ . }}</span>{{ end }}
           </p>
-          <p class="blog-card__excerpt">{{ .Plain | safeHTML | truncate 180 }}</p>
+          <p class="blog-card__excerpt">{{ or .Description .Plain | plainify | truncate 180 }}</p>
         </div>
       </a>
     </div>

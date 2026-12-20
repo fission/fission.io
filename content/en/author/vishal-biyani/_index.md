@@ -2,7 +2,7 @@
 title: "Vishal Biyani"
 ---
 
-{{< figure src="/images/author/Vishal-Biyani.jpg" title="Vishal Biyani" width="256px" height="256px">}}
+{{< figure src="/images/author/Vishal-Biyani.jpg" title="Vishal Biyani" alt="Vishal Biyani" width="256" height="256">}}
 
 Founder, CTO  [infracloud.io](https://www.infracloud.io/) | Organizer @kubernetes_pune Meetup | Fission Contributor
 

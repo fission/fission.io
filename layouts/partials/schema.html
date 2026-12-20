@@ -24,13 +24,13 @@
       "@type" "WebSite"
       "name" site.Title
       "url" site.BaseURL
-      "description" site.Params.description
+      "description" .Description
       "publisher" $org)
     (dict
       "@type" "SoftwareApplication"
       "name" "Fission"
       "url" site.BaseURL
-      "description" site.Params.description
+      "description" .Description
       "applicationCategory" "DeveloperApplication"
       "operatingSystem" "Kubernetes"
       "softwareVersion" site.Params.release_version

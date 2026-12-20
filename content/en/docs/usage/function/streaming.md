@@ -68,20 +68,20 @@ See the [function timeout concept]({{% ref "/docs/concepts/functions.md" %}}) fo
 `auto` (the default) handles every case; set a specific protocol only to signal intent.
 Streaming works on both the public HTTPTrigger route and the internal `/fission-function/<ns>/<name>` invocation path.
 
-{{< tabs >}}
-{{< tab "SSE" >}}
+{{< tabpane text=true >}}
+{{% tab "SSE" %}}
 With SSE the function writes `text/event-stream` chunks and the router flushes each one as it arrives.
 Use `curl -N` to watch tokens arrive incrementally instead of all at once:
 
 ```bash
 curl -N https://<router>/chat -d '{"prompt":"hello"}'
 ```
-{{< /tab >}}
-{{< tab "Chunked" >}}
+{{% /tab %}}
+{{% tab "Chunked" %}}
 With HTTP chunked transfer the function writes its body in pieces and the router forwards each chunk without buffering the whole response.
 This is the default transport for a non-SSE, non-WebSocket streaming response and needs no client opt-in beyond reading the body as it streams.
-{{< /tab >}}
-{{< tab "WebSocket" >}}
+{{% /tab %}}
+{{% tab "WebSocket" %}}
 Create the function with the `websocket` protocol and connect with any WebSocket client:
 
 ```bash
@@ -89,8 +89,8 @@ fission fn create --name ws --env nodejs --code ws.js --streaming --streamingpro
 fission route create --name ws --function ws --url /ws --method GET
 wscat -c ws://<router>/ws
 ```
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 ## WebSocket
 

@@ -61,7 +61,7 @@ Store a base64-encoded kubeconfig — ideally for a dedicated, least-privilege S
 The same shape works on any CI system: install the CLI, provide cluster credentials, run `fission spec apply`.
 
 {{% notice info %}}
-This supersedes the older `.github/main.workflow` approach from the [2019 Fission GitHub Action post](/blog/new-fission-github-action-easily-automate-your-ci/cd-workflows/) — GitHub has since replaced that syntax with the YAML workflows shown here.
+This supersedes the older `.github/main.workflow` approach from the [2019 Fission GitHub Action post](/blog/new-fission-github-action-easily-automate-your-ci-cd-workflows/) — GitHub has since replaced that syntax with the YAML workflows shown here.
 {{% /notice %}}
 
 ## Registry-native CI/CD with OCI packages

@@ -27,7 +27,7 @@ Validate after changes: extract `application/ld+json` blocks from built pages an
 
 ## LLM outputs (config.toml)
 
-- `[outputs] home` includes `LLMS` → Docsy renders `/llms.txt` (markdown site index) from its `layouts/index.llms.txt`.
+- `[outputs] home` includes `LLMS` → Docsy renders `/llms.txt` (markdown site index) from its `layouts/all.llms.txt`.
 - A `markdown` output format (text/markdown, baseName index, notAlternative) on home/section/page → Docsy's `layouts/all.md` renders every page as `<url>/index.md`, and llms.txt links those `.md` URLs automatically.
 - The `.md` mirrors stay out of `sitemap.xml` (verify with `grep -c '\.md' public/sitemap.xml` → 0).
 - AI crawlers (GPTBot, ClaudeBot, PerplexityBot, …) are deliberately NOT blocked in robots.txt.
@@ -35,7 +35,8 @@ Validate after changes: extract `application/ld+json` blocks from built pages an
 ## Titles
 
 - Site title stays the short "Fission" (it suffixes every page title).
-- Home `<title>`/og:title come from the landing page's front-matter title ("Fission — Open Source Kubernetes-native Serverless Framework") via the **forked** `layouts/partials/head.html` (one-block change from Docsy v0.15 — re-diff on Docsy bumps).
+- The homepage uses its front matter title.
+Check `layouts/partials/head.html` against upstream on each Docsy upgrade.
 
 ## Analytics
 

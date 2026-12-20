@@ -8,7 +8,8 @@ Source for [fission.io](https://fission.io) — the website and documentation fo
 Docsy is pulled in as a **Hugo Module** via `go.mod` (no git submodules).
 - Hosted on [Netlify](https://netlify.com), which builds every push and every PR (deploy previews) by running `./build.sh`.
 - Exact build tool versions are pinned in `netlify.toml` (Hugo extended + Go) — match them locally when reproducing CI builds.
-- `npm install` provides the PostCSS toolchain Docsy needs.
+- `npm ci` installs Dart Sass and the theme dependencies.
+Run `npm run serve` for local previews.
 
 ## Repo organization
 
@@ -23,7 +24,7 @@ content/en
 ├── support       # Commercial support and community page
 └── author        # Blog author taxonomy pages
 
-assets/scss       # Project styles (_variables_project.scss)
+assets/scss       # Project styles (_styles_project.scss)
 layouts           # Site-level template overrides (blog list, head, schema, shortcodes)
 static/data       # environments.json / examples.json behind the catalog pages
 static/images     # Images, logos, blog featured images

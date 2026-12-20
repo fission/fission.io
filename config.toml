@@ -45,18 +45,6 @@ taxonomyCloudTitle = ["Tag Cloud", "Categories", "Authors"]
 # set taxonomyPageHeader = [] to hide taxonomies on the page headers
 taxonomyPageHeader = ["tags", "categories", "authors"]
 
-# Highlighting config
-pygmentsCodeFences = true
-pygmentsUseClasses = false
-# Use the new Chroma Go highlighter in Hugo.
-pygmentsUseClassic = false
-#pygmentsOptions = "linenos=table"
-# See https://help.farbox.com/pygments.html
-pygmentsStyle = "tango"
-
-# First one is picked as the Twitter card image if not set on page.
-#images = ["images/project-illustration.png"]
-
 # Configure how URLs look like per section.
 [permalinks]
 blog = "/blog/:slug/"
@@ -72,18 +60,14 @@ style = "tango"
 # This site intentionally uses HTML content files (e.g. content/en/_index.html).
 allowContent = ['.*']
 
-## Configuration for BlackFriday markdown parser: https://github.com/russross/blackfriday
-[blackfriday]
-angledQuotes = false
-hrefTargetBlank = false
-latexDashes = true
-plainIDAnchors = true
-
 # Image processing configuration.
 [imaging]
 anchor = "smart"
-quality = 75
 resampleFilter = "CatmullRom"
+[imaging.jpeg]
+quality = 75
+[imaging.webp]
+quality = 75
 
 [services]
 [services.googleAnalytics]
@@ -92,14 +76,11 @@ id = ""
 
 # Language configuration
 
-[languages]
 [languages.en]
+label = "English"
+
 [languages.en.params]
 description = "Fast Serverless Functions for Kubernetes"
-languageName = "English"
-title = "Fission"
-# Weight used for sorting.
-weight = 1
 
 # Everything below this are Site Params
 
@@ -130,85 +111,54 @@ notoc = true
 # First one is picked as the Twitter card image if not set on page.
 images = ["images/og-image-fission.png"]
 
-# Mermaid diagrams. Docsy v0.15.0 ships the render hook + conditional
-# per-page CDN loader (only pages with a ```mermaid fence load the JS).
-# Values here are merged into mermaid.initialize() by Docsy.
-[params.mermaid]
-enable = true
-version = "11"            # pin major; resolves to latest 11.x from jsDelivr
-theme = "base"            # "base" is the only theme that honors themeVariables
-fontFamily = "Lato, sans-serif"
-
-# themeVariables — clean light style: white nodes, grey-blue borders, slate
-# arrows, navy text. Per-diagram classDefs add category colors (blue Fission
-# components, teal pods, amber storage, crimson step markers).
-[params.mermaid.themeVariables]
-background = "#ffffff"
-primaryColor = "#ffffff"          # node fill: white
-primaryBorderColor = "#94a3b8"    # node border: grey-blue
-primaryTextColor = "#1f2a43"      # node text: dark navy
-secondaryColor = "#e8f0fe"        # light blue fill
-secondaryBorderColor = "#2d70de"  # brand blue border
-secondaryTextColor = "#1f2a43"
-tertiaryColor = "#fbfcfe"
-tertiaryBorderColor = "#cbd5e1"
-tertiaryTextColor = "#1f2a43"
-lineColor = "#64748b"             # edges/arrows: slate grey
-textColor = "#1f2a43"             # labels outside nodes
-mainBkg = "#ffffff"
-nodeBorder = "#94a3b8"
-clusterBkg = "#ffffff"            # subgraph background: white, thin border
-clusterBorder = "#cbd5e1"
-titleColor = "#1f2a43"
-fontFamily = "Lato, sans-serif"
-fontSize = "15px"
-edgeLabelBackground = "#ffffff"
-# sequenceDiagram-specific
-actorBkg = "#ffffff"
-actorBorder = "#94a3b8"
-actorTextColor = "#1f2a43"
-signalColor = "#64748b"
-signalTextColor = "#1f2a43"
-labelBoxBkgColor = "#e8f0fe"
-labelBoxBorderColor = "#2d70de"
-labelTextColor = "#1f2a43"
-noteBkgColor = "#fff7e0"          # gentle amber notes, readable on white
-noteBorderColor = "#dba514"
-noteTextColor = "#1f2a43"
-activationBkgColor = "#e8f0fe"
-nodeTextColor = "#1f2a43"
+# Docsy loads the pinned plugin only on pages with diagrams.
+[params.docsy.plugins.mermaid]
+options = '''
+{
+  "theme": "base",
+  "fontFamily": "Lato, sans-serif",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#ffffff",
+    "primaryBorderColor": "#94a3b8",
+    "primaryTextColor": "#1f2a43",
+    "secondaryColor": "#e8f0fe",
+    "secondaryBorderColor": "#2d70de",
+    "secondaryTextColor": "#1f2a43",
+    "tertiaryColor": "#fbfcfe",
+    "tertiaryBorderColor": "#cbd5e1",
+    "tertiaryTextColor": "#1f2a43",
+    "lineColor": "#64748b",
+    "textColor": "#1f2a43",
+    "mainBkg": "#ffffff",
+    "nodeBorder": "#94a3b8",
+    "clusterBkg": "#ffffff",
+    "clusterBorder": "#cbd5e1",
+    "titleColor": "#1f2a43",
+    "fontFamily": "Lato, sans-serif",
+    "fontSize": "15px",
+    "edgeLabelBackground": "#ffffff",
+    "actorBkg": "#ffffff",
+    "actorBorder": "#94a3b8",
+    "actorTextColor": "#1f2a43",
+    "signalColor": "#64748b",
+    "signalTextColor": "#1f2a43",
+    "labelBoxBkgColor": "#e8f0fe",
+    "labelBoxBorderColor": "#2d70de",
+    "labelTextColor": "#1f2a43",
+    "noteBkgColor": "#fff7e0",
+    "noteBorderColor": "#dba514",
+    "noteTextColor": "#1f2a43",
+    "activationBkgColor": "#e8f0fe",
+    "nodeTextColor": "#1f2a43"
+  }
+}
+'''
 
 [params.social]
 github = 'fission'
 slackurl = "/slack"
 twitter = 'fissionio'
-
-[[params.whatsnew]]
-badge = 'RELEASE'
-body = 'Fission v1.27.0 is out! Zero-restart multi-namespace tenancy with per-namespace isolation, plus a developer toolkit — invocation correlation and failure attribution, fission function describe, and local development with run-local.'
-heading = 'Announcing Fission v1.27.0'
-[params.whatsnew.button]
-hero_class = 'mid'
-text = 'Read Release Notes'
-url = '/docs/releases/v1.27.0/'
-
-[[params.whatsnew]]
-badge = 'BLOG'
-body = 'Learn how to use Fission functions with PostgreSQL database.'
-heading = 'Fission Functions with PostgreSQL Sample'
-[params.whatsnew.button]
-hero_class = 'mid-2'
-text = 'Read More'
-url = '/blog/how-to-use-postgresql-database-with-fission-functions/'
-
-[[params.whatsnew]]
-badge = 'BLOG'
-body = 'Tutorial to deploy Next.js applications with Fission.'
-heading = 'Next.js Application with Fission'
-[params.whatsnew.button]
-hero_class = 'mid-2'
-text = 'REad More'
-url = '/blog/serverless-next.js-example-blog-with-fission/'
 
 # User interface configuration
 [params.ui]
@@ -266,7 +216,7 @@ priority = 0.5
 
 # LLM-friendly outputs.
 # LLMS is defined by Docsy (text/plain, baseName "llms") and rendered by its
-# layouts/index.llms.txt -> serves /llms.txt, a markdown site index for AI agents.
+# layouts/all.llms.txt -> serves /llms.txt, a markdown site index for AI agents.
 # The "markdown" format renders every page through Docsy's layouts/all.md ->
 # serves <page>/index.md, a plain-markdown mirror that llms.txt links to.
 [mediaTypes."text/markdown"]
@@ -291,43 +241,37 @@ indexName = "fission"
 [menu]
 [[menu.main]]
 name = "Docs"
-url = "/docs/"
-pre = "<i class='fas fa-book'></i>"
+pageRef = "/docs"
 weight = 10
 [[menu.main]]
-name = "Blog"
-url = "/blog/"
-pre = "<i class='fas fa-blog'></i>"
+name = "Examples"
+pageRef = "/examples"
 weight = 11
 [[menu.main]]
 name = "Environments"
-url = "/environments/"
-pre = "<i class='fas fa-store'></i>"
+pageRef = "/environments"
 weight = 12
 [[menu.main]]
-name = "Examples"
-url = "/examples/"
-pre = "<i class='fas fa-certificate'></i>"
+name = "Blog"
+pageRef = "/blog"
 weight = 13
 [[menu.main]]
-name = "GitHub"
-url = "https://github.com/fission"
-pre = "<i class='fab fa-github'></i>"
+name = "Support"
+pageRef = "/support"
 weight = 14
 [[menu.main]]
-name = "Slack"
-url = "/slack"
-pre = "<i class='fab fa-slack'></i>"
+name = "GitHub"
+url = "https://github.com/fission/fission"
+pre = "<i class='fab fa-github' aria-hidden='true'></i> "
 weight = 15
-[[menu.main]]
-name = "Support"
-url = "/support/"
-pre = "<i class='fas fa-briefcase'></i>"
-weight = 16
 
-[module]
-proxy = "direct"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "node_modules/@fontsource/lato/files"
+target = "static/fonts"
+files = ["lato-latin-400-normal.woff2", "lato-latin-700-normal.woff2", "lato-latin-900-normal.woff2"]
+
 [[module.imports]]
-path = "github.com/google/docsy"
-[[module.imports]]
-path = "github.com/google/docsy/dependencies"
+path = "github.com/docsy/docsy/theme"

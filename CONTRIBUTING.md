@@ -8,20 +8,20 @@ First, please read the [code of conduct](https://github.com/fission/.github/blob
 
 - **Hugo (extended)** and **Go** — the exact versions Netlify builds with are pinned in [`netlify.toml`](netlify.toml) (`HUGO_VERSION`, `GO_VERSION`); use the same Hugo version locally, behavior differs across releases.
 Go is needed because the [Docsy](https://www.docsy.dev) theme is loaded as a Hugo Module (declared in `go.mod` — there are **no git submodules** to initialize).
-- **Node.js (LTS)** — for the PostCSS toolchain.
+- **Node.js 24** for Dart Sass and the Docsy packages.
 
 ## Setup
 
 1. Clone the repo and install NPM dependencies
 
     ```sh
-    npm install
+    npm ci
     ```
 
 2. Run the Hugo server
 
     ```sh
-    $ hugo server
+    $ npm run serve
     Web Server is available at http://localhost:1313/ (bind address 127.0.0.1)
     Press Ctrl+C to stop
     ```

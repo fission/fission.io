@@ -2,24 +2,16 @@
 command = "./build.sh"
 publish = "public"
 
+[build.environment]
+HUGO_VERSION = "0.166.0"
+GO_VERSION = "1.26.3"
+
 [context.production.environment]
 HUGO_ENABLEGITINFO = "true"
 HUGO_ENV = "production"
-HUGO_VERSION = "0.157.0"
-GO_VERSION = "1.26.3"
 
 [context.split1.environment]
 HUGO_ENV = "production"
-HUGO_VERSION = "0.157.0"
-GO_VERSION = "1.26.3"
-
-[context.deploy-preview.environment]
-HUGO_VERSION = "0.157.0"
-GO_VERSION = "1.26.3"
-
-[context.branch-deploy.environment]
-HUGO_VERSION = "0.157.0"
-GO_VERSION = "1.26.3"
 
 [context.next.environment]
 HUGO_ENABLEGITINFO = "true"
@@ -127,7 +119,7 @@ to = "/docs/installation"
 [[redirects]]
 force = true
 from = "/docs/usage/developer-workflow/*"
-to = "/docs/spec/:splat"
+to = "/docs/usage/spec/:splat"
 
 [[redirects]]
 force = true
@@ -147,7 +139,7 @@ to = "/docs/installation/:splat"
 [[redirects]]
 force = true
 from = "/languages/*"
-to = "/docs/languages/:splat"
+to = "/docs/usage/languages/:splat"
 
 [[redirects]]
 force = true
@@ -157,7 +149,7 @@ to = "/docs/releases/:splat"
 [[redirects]]
 force = true
 from = "/trouble-shooting/*"
-to = "/docs/installation/trouble-shooting/:splat"
+to = "/docs/trouble-shooting/:splat"
 
 [[redirects]]
 force = true
@@ -167,7 +159,7 @@ to = "/docs/usage/:splat"
 [[redirects]]
 force = true
 from = "/docs/usage/kafka-trigger-tutorial/*"
-to = "/docs/triggers/message-queue-trigger/kafka/:splat"
+to = "/docs/usage/triggers/message-queue-trigger-kind-keda/kafka/:splat"
 
 [[redirects]]
 force = true
@@ -182,17 +174,18 @@ to = "/docs/usage/:splat"
 [[redirects]]
 force = true
 from = "/docs/message-queuing/*"
-to = "/docs/triggers/message-queue-trigger/:splat"
+to = "/docs/usage/triggers/message-queue-trigger-kind-keda/:splat"
 
 [[redirects]]
 force = true
 from = "/docs/usage/trigger/*"
-to = "/docs/triggers/:splat"
+to = "/docs/usage/triggers/:splat"
 
 [[redirects]]
 force = true
 from = "/community"
-to = "/"
+to = "/support/#community"
+status = 301
 
 [[redirects]]
 force = true
@@ -537,13 +530,13 @@ status = 301
 [[redirects]]
 force = true
 from = "/docs/releases/v1.20.0-rc1/"
-to = "/docs/releases/v1.20.0-rc2/"
+to = "/docs/releases/v1.20.1/"
 status = 301
 
 [[redirects]]
 force = true
 from = "/docs/releases/v1.20.0-rc2/"
-to = "/docs/releases/v1.20.0/"
+to = "/docs/releases/v1.20.1/"
 
 [[redirects]]
 force = true
@@ -564,3 +557,29 @@ to = "/docs/usage/triggers/message-queue-trigger-kind-keda/nats-streaming/"
 force = true
 from = "/docs/usage/triggers/message-queue-trigger/kafka/"
 to = "/docs/usage/triggers/message-queue-trigger-kind-keda/kafka/"
+
+# Retired documentation links with current equivalents.
+[[redirects]]
+from = "/docs/installation/Changelog"
+to = "/docs/releases/"
+status = 301
+
+[[redirects]]
+from = "/docs/installation/advanced-"
+to = "/docs/installation/advanced-setup/"
+status = 301
+
+[[redirects]]
+from = "/docs/releases/v1.17"
+to = "/docs/releases/v1.17.0/"
+status = 301
+
+[[redirects]]
+from = "/docs/releases/v1.15"
+to = "/docs/releases/v1.15.0/"
+status = 301
+
+[[redirects]]
+from = "/docs/v0.2.1/install"
+to = "/docs/installation/"
+status = 301
