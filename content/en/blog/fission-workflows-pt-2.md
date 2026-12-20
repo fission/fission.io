@@ -153,7 +153,7 @@ To learn more about Fission Workflows and other function composition styles, you
 You can also see us at [Velocity](https://conferences.oreilly.com/velocity/vl-ca/public/schedule/detail/66827) in San Jose, CA!
 
 
-**_[Don't Forget to Join our Community!](https://fission.io/community/)_**
+**_[Don't Forget to Join our Community!](/support/#community)_**
 
 
 

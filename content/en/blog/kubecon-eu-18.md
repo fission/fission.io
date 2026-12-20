@@ -233,7 +233,7 @@ The simple answer... it depends! All of these serverless function composition st
 
 _And don't forget to tweet us!!_ **_[@fissionio](https://twitter.com/fissionio)_**
 
-**[Learn more & Join the Fission Community + Slack Channel here!](https://fission.io/community/)**
+**[Learn more & Join the Fission Community + Slack Channel here!](/support/#community)**
 
 
 **_Authors:_**

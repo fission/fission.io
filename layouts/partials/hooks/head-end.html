@@ -1,5 +1,7 @@
 {{ if .Params.canonicalUrl }}
 <link rel="canonical" href="{{ .Params.canonicalUrl }}">
+{{ else if and .IsSection (eq .Section "blog") .Pages }}
+<link rel="canonical" href="{{ (partial "blog-pager.html" .).URL | absURL }}">
 {{ else }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{ end }}

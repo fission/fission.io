@@ -20,7 +20,7 @@ Next.js is gaining a lot of popularity in serverless world.
 Fission can be used to host a low traffic frontend website, with minimal cost and reduced maintenance.
 Fission can host your existing Next.js application with few modifications.
 
-Fission recently launched support for prefixed path routing in [1.13.1 release](/docs/releases/1.13.1/).
+Fission recently launched support for prefixed path routing in [1.13.1 release](https://github.com/fission/fission/releases/tag/v1.13.1).
 Using prefix path routing, a single Fission function can handle multiple routes.
 We use this feature to create a blog with Next.js.
 

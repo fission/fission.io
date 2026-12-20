@@ -1,0 +1,6 @@
+{{/* The head and list must request the same pagination before reading the page number. */}}
+{{ $posts := .Pages }}
+{{ if .Parent.IsHome }}
+  {{ $posts = where site.RegularPages "Section" .Section }}
+{{ end }}
+{{ return .Paginate ($posts.GroupByDate "2006") }}
