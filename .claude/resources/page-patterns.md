@@ -26,10 +26,11 @@ New top-level sections must slot into this learning path, not append at the end.
 
 ## Catalog pages (environments, examples)
 
-`content/en/environments/_index.html` and `content/en/examples/_index.html` are HTML pages that inline JSON from `static/data/*.json` via `{{< readfile >}}` and render cards client-side with vanilla JS.
+Hugo uses `layouts/shortcodes/catalog.html` to render both catalogs from `static/data/*.json`.
+The filters in `assets/js/catalog.js` use the `q` and `language` URL parameters.
 
 - Keep on any change: search box, language filter, live results count (`aria-live="polite"`), empty-state messages.
-- Card markup is built in JS template literals — style hooks are the `.env-card*` / `.example-card*` / `.catalog-*` SCSS namespaces, **no inline styles**.
+- Style hooks are the `.env-card*` / `.example-card*` / `.catalog-*` SCSS namespaces, **no inline styles**.
 - Examples page groups by language with `.example-group__header` (logo + name + count); groups with zero visible examples are hidden.
 - Data schemas + update flow: see the `update-environments-catalog` and `update-examples-catalog` skills.
 
@@ -37,15 +38,14 @@ New top-level sections must slot into this learning path, not append at the end.
 
 - **Categories** (fission enum): reuse `["Tutorials"]` (how-tos) or `["Fission"]` (project/release news) — don't invent new ones (lonely taxonomy pages).
 - List page is a card grid: local override `layouts/blog/list.html`; thumbnail resolution order is front-matter `images` → page-bundle resource matching `*featured*` → branded navy fallback.
-- Docs-only meta links ("Create child page", doc issues) are hidden on blog via `.td-blog .td-page-meta__*` CSS in `_variables_project.scss` (needs `!important`); "Edit this page" stays.
+- Docs-only meta links ("Create child page", doc issues) are hidden on blog via `.td-blog .td-page-meta__*` CSS in `_styles_project.scss` (needs `!important`); "Edit this page" stays.
 - Authoring mechanics (front matter, featured image ≈1000×563 → list-card + OG, the Docsy `_td-content.html` layout trap, automatic byline/reading-time): see the **`write-hugo-blog-post`** skill.
 
 ## Homepage (`content/en/_index.html`)
 
-- **What's New cards are hardcoded here** (~line 333).
-The `[[params.whatsnew]]` block in `config.toml` is **not referenced by any layout** — update both to keep them in sync, but the HTML is what renders.
-- Hero, feature, and community sections use legacy shared classes (`.card-shadow`, `.community-cards`, duplicated `.show-mobile`/`.show-desktop` blocks).
-Known cleanup candidate; don't extend the duplication pattern to new pages — build single responsive markup like `content/en/support/_index.html`.
+The homepage uses a single responsive layout.
+Release links use the `release-version` shortcode.
+Language links select the matching environment by its exact name.
 
 ## Support page
 

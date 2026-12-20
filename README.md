@@ -24,7 +24,7 @@ content/en
 ├── support       # Commercial support and community page
 └── author        # Blog author taxonomy pages
 
-assets/scss       # Project styles (_variables_project.scss)
+assets/scss       # Project styles (_styles_project.scss)
 layouts           # Site-level template overrides (blog list, head, schema, shortcodes)
 static/data       # environments.json / examples.json behind the catalog pages
 static/images     # Images, logos, blog featured images

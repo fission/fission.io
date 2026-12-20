@@ -7,7 +7,8 @@ description: Use when adding or refreshing a language environment on the fission
 
 ## Overview
 
-`/environments/` is a client-rendered catalog page: the HTML in `content/en/environments/_index.html` inlines JSON from `static/data/environments.json` via `{{< readfile >}}` and renders cards with vanilla JS.
+Hugo renders `/environments/` from `static/data/environments.json` with `layouts/shortcodes/catalog.html`.
+The browser filters the existing cards with `assets/js/catalog.js`.
 **Adding or refreshing an environment is a data + logo change — never touch the page markup.**
 
 The cross-repo sync trigger: when `fission/environments` ships an image change upstream, that is what prompts a refresh here.
@@ -61,7 +62,7 @@ Use the `optimize-svg` skill for logo SVG optimization (don't restate svgo flags
 Place the optimized file at `static/images/lang-logo/<name>-logo.svg`.
 Target well under 10 KB.
 If a suitable logo is unavailable, omit the `logo` field — the page falls back to `misc-logo.svg`.
-Card styling (`.env-card*`) lives in `assets/scss/_variables_project.scss` — see `.claude/resources/design-system.md`.
+Card styling (`.env-card*`) lives in `assets/scss/_styles_project.scss` — see `.claude/resources/design-system.md`.
 
 ## Verify
 
