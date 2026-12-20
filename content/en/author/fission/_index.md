@@ -2,6 +2,6 @@
 title = "Fission Community"
 +++
 
-{{< figure src="/images/logo-gh.svg" title="Fission Community" width="256px" height="256px">}}
+{{< figure src="/images/logo-gh.svg" title="Fission Community" alt="Fission Community" width="256" height="256">}}
 
-Twttiter [@fissionio](https://www.twitter.com/fissionio)
+Twitter [@fissionio](https://www.twitter.com/fissionio)

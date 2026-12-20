@@ -102,16 +102,16 @@ You will notice that the Fission services are now visible in Jaeger UI.
 Let’s choose the Fission router service and __hellojs__ operation which corresponds to our recent invocation and search for traces.
 
 
-![](/images/opentracing/2_function.png)
+![Jaeger search for the hellojs operation on the Fission router](/images/opentracing/2_function.png)
 
 We can see the function’s recent invocations and the traces.
 
-![](/images/opentracing/3_trace.png)
+![Traces for recent hellojs invocations in Jaeger](/images/opentracing/3_trace.png)
 
 We can further drill down into the traces and spans for individual components and execution paths as shown in the following screenshot:
 
 
-![](/images/opentracing/4_tracedetail.png)
+![Timeline of spans for a single function invocation](/images/opentracing/4_tracedetail.png)
 
 ### Controlling the Sampling rate
 

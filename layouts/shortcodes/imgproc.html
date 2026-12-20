@@ -1,0 +1,10 @@
+{{/* Keep the Docsy imgproc arguments and use the existing caption as the image description. */}}
+{{ $original := .Page.Resources.GetMatch (printf "**%s*" (.Get 0)) }}
+{{ $image := $original.Process (printf "%s %s" (.Get 1) (.Get 2)) }}
+<figure class="td-post-card my-4">
+  <img class="img-fluid" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}"
+    alt="{{ .Inner | plainify | strings.TrimSpace }}" loading="lazy" decoding="async">
+  {{ with .Inner }}
+    <figcaption class="mt-2 text-body-secondary">{{ . }}{{ with $image.Params.byline }}<br>{{ . }}{{ end }}</figcaption>
+  {{ end }}
+</figure>
