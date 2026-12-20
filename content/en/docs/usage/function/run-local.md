@@ -78,7 +78,7 @@ Use `--image` instead when you want to stay fully offline or pin a specific imag
 
 #### Invoking the function
 
-`run-local` reuses the same invocation flags as [`fission function test`]({{% ref "functions.en.md" %}}), so it builds the request exactly as the cluster does:
+`run-local` reuses the same invocation flags as [`fission function test`](/docs/usage/function/functions/), so it builds the request exactly as the cluster does:
 
 ```bash
 $ fission function run-local --image ghcr.io/fission/python-env --code hello.py \

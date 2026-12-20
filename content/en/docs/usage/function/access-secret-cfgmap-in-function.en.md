@@ -8,7 +8,7 @@ description: >
 
 **Fission functions read configuration through two channels.**
 The first channel is [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/) and [ConfigMaps](https://kubernetes.io/docs/concepts/storage/volumes/#configmap) mounted as files.
-The second channel, starting with Fission {{< release-version >}}, is per-function environment variables, which can also project Secret and ConfigMap values.
+The second channel, in the v1.28 preview, is per-function environment variables, which can also project Secret and ConfigMap values.
 Use Secrets for sensitive values such as API keys and tokens.
 Use ConfigMaps for configuration that is not secret.
 Use environment variables for 12-factor configuration such as `DATABASE_URL` or `LOG_LEVEL`.
@@ -124,7 +124,7 @@ Secret: TESTVALUE
 {{% notice info %}}
 The poolmgr and newdeploy executors write these files through the fetcher.
 The container executor has no fetcher: it projects a name-only `--secret` / `--configmap` reference as environment variables instead of files.
-See the [executor support matrix](#executor-support) below.
+See the [executor support matrix](/docs/usage/function/access-secret-cfgmap-in-function/#executor-support) below.
 {{% /notice %}}
 
 ### Change the mount path
@@ -159,7 +159,7 @@ For the local loop, `fission fn run-local` reproduces the same layout with `--se
 
 ## Inject environment variables
 
-Starting with Fission {{< release-version >}}, a function carries its own environment variables: literal values, single Secret/ConfigMap keys, or whole-object projections.
+In the v1.28 preview, a function carries its own environment variables: literal values, single Secret/ConfigMap keys, or whole-object projections.
 
 {{% notice warning %}}
 Per-function environment variables work on the **newdeploy** and **container** executors only.
@@ -255,7 +255,7 @@ An env change is a runtime-affecting update: the function's pods roll and new po
 
 {{% notice note %}}
 A Secret value injected as an environment variable is visible to `kubectl exec` and to crash handlers — the standard Kubernetes caveat.
-For high-sensitivity material, prefer the [file mount](#access-as-files) pattern.
+For high-sensitivity material, prefer the [file mount](/docs/usage/function/access-secret-cfgmap-in-function/#access-as-files) pattern.
 {{% /notice %}}
 
 ## Executor support

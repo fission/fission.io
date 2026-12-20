@@ -10,19 +10,20 @@ It survives controller restarts and resumes exactly where it stopped.
 It retries transient failures and routes typed business errors.
 Every step is recorded in the statestore.**
 
-Starting with Fission {{< release-version >}}, you define a `Workflow` as a state machine over your functions.
+In the v1.28 preview, you define a `Workflow` as a state machine over your functions.
 You start a `WorkflowRun` each time you want it to execute.
-For the mental model behind the two resources and the durability guarantees, read the [Workflows concept]({{% ref "/docs/concepts/workflows.md" %}}).
+For the mental model behind the two resources and the durability guarantees, read the [Workflows concept](/docs/concepts/workflows/).
 This guide covers how to enable, author, run, and inspect them.
 
 ## Prerequisites
 
-Workflows are **off by default** and require the [statestore]({{% ref "/docs/architecture/statestore.md" %}}), which holds each run's event log:
+Workflows are **off by default** and require the [statestore](/docs/architecture/statestore/), which holds each run's event log:
 
 ```bash
 helm upgrade --install fission fission-charts/fission-all \
   --namespace fission \
   --set statestore.enabled=true \
+  --set statestore.mode=embedded \
   --set workflows.enabled=true
 ```
 
@@ -63,12 +64,12 @@ stateDiagram-v2
 
 ## In this section
 
-- [Authoring workflows]({{% ref "authoring.md" %}}) — the full YAML reference for every state type, path shaping, retries, and the error model.
-- [Run and inspect]({{% ref "run-and-inspect.md" %}}) — create, run, and manage workflows, and see where a run stopped with the `runs` commands and the graph viewer.
-- [Examples]({{% ref "examples.md" %}}) — three worked workflows covering the full palette.
+- [Authoring workflows](/docs/usage/workflows/authoring/) — the full YAML reference for every state type, path shaping, retries, and the error model.
+- [Run and inspect](/docs/usage/workflows/run-and-inspect/) — create, run, and manage workflows, and see where a run stopped with the `runs` commands and the graph viewer.
+- [Examples](/docs/usage/workflows/examples/) — three worked workflows covering the full palette.
 
 ## Related
 
-- [Workflows concept]({{% ref "/docs/concepts/workflows.md" %}}) — Workflow vs WorkflowRun and the durability model.
-- [Statestore]({{% ref "/docs/architecture/statestore.md" %}}) — the durable event log workflows are recorded in.
-- [Asynchronous invocation]({{% ref "/docs/usage/function/async-invocation.md" %}}) — the simpler durable primitive for single-function work.
+- [Workflows concept](/docs/concepts/workflows/) — Workflow vs WorkflowRun and the durability model.
+- [Statestore](/docs/architecture/statestore/) — the durable event log workflows are recorded in.
+- [Asynchronous invocation](/docs/usage/function/async-invocation/) — the simpler durable primitive for single-function work.

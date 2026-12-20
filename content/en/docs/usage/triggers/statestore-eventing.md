@@ -8,7 +8,7 @@ description: >
 
 **Statestore eventing gives you durable publish/subscribe topics on the built-in [statestore](/docs/architecture/statestore/) — no Kafka, no external broker, no extra infrastructure.**
 
-Statestore eventing is available starting with Fission {{< release-version >}}.
+Statestore eventing is available in the v1.28 preview.
 A topic is a durable, replayable stream in the statestore event log.
 Any producer appends events to it: the `fission topic publish` command, or an [async invocation](/docs/usage/function/async-invocation/) result destination.
 A message queue trigger with `--mqtype statestore` subscribes a function to the topic.
@@ -47,9 +47,12 @@ Eventing needs the [statestore](/docs/architecture/statestore/); the embedded mo
 ```bash
 helm upgrade --install fission fission-charts/fission-all \
   --namespace fission \
-  --set statestore.enabled=true
+  --set statestore.enabled=true \
+  --set statestore.mode=embedded \
+  --set asyncInvocation.enabled=true
 ```
 
+Enable asynchronous invocation so the router can serve `fission topic publish` and `fission topic peek`.
 The chart value `eventing.enabled` defaults to `true`, so a statestore-enabled install already runs the eventing consumer.
 Without the statestore, `fission topic` commands fail with `eventing is not enabled on this cluster (requires the statestore)`.
 

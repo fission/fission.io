@@ -10,8 +10,8 @@ description: >
 Traffic starts at 0% and increases in steps up to 100%, unless the failure threshold is exceeded first.
 
 {{% notice tip %}}
-Starting with Fission {{< release-version >}}, the recommended way to canary is over [function versions and aliases]({{% ref "versions-aliases.md" %}}): point the trigger at an alias and name two published **versions** of the same function as `--newfn`/`--oldfn`, instead of deploying the new code as a second function.
-See [canary rollouts over an alias]({{% ref "versions-lifecycle.md#canary-rollouts-over-an-alias" %}}).
+In the v1.28 preview, the recommended way to canary is over [function versions and aliases](/docs/usage/function/versions-aliases/): point the trigger at an alias and name two published **versions** of the same function as `--newfn`/`--oldfn`, instead of deploying the new code as a second function.
+See [canary rollouts over an alias](/docs/usage/function/versions-lifecycle/#canary-rollouts-over-an-alias).
 The classic two-function pattern below keeps working unchanged.
 {{% /notice %}}
 

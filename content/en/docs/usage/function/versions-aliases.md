@@ -10,7 +10,7 @@ description: >
 
 A plain `fission fn update` changes the live function in place.
 Every trigger that names the function immediately serves the new code, and the only way back is another update.
-Starting with Fission {{< release-version >}}, a function can also have **versions** and **aliases**:
+In the v1.28 preview, a function can also have **versions** and **aliases**:
 
 - A **version** (`FunctionVersion`, `kubectl get fnver`) is an immutable snapshot of the function's spec and package content at publish time, named `<function>-v<sequence>` (for example `orders-v3`).
   It is never mutated after creation, only garbage collected once nothing references it.
@@ -62,7 +62,7 @@ next: fission alias create --function orders --name <alias> --version orders-v3
 | `-o name` | Print only the version name, for scripting. |
 | `-o json` / `-o yaml` | Print the full version object. |
 
-Versions can also be minted automatically on every runtime-affecting update — see [automatic publishing]({{% ref "versions-lifecycle.md#automatic-publishing" %}}).
+Versions can also be minted automatically on every runtime-affecting update — see [automatic publishing](/docs/usage/function/versions-lifecycle/#automatic-publishing).
 
 ## List versions
 
@@ -75,10 +75,10 @@ orders-v3 3        sha256:fd61a03af4f7 2026-07-24T08:03:11Z prod       2m
 ```
 
 The `DIGEST` column pins the exact package content of each version.
-`ALIASED-BY` shows which aliases currently reference it — a `-` means the version is unreferenced and eligible for [retention GC]({{% ref "versions-lifecycle.md#retention" %}}).
+`ALIASED-BY` shows which aliases currently reference it — a `-` means the version is unreferenced and eligible for [retention GC](/docs/usage/function/versions-lifecycle/#retention).
 The table truncates digests.
 `-o wide` prints digests in full.
-It adds an `ENVDRIFT` column showing whether the version predates the environment's current generation (see [environment updates and drift]({{% ref "versions-lifecycle.md#environment-updates-and-drift" %}})).
+It adds an `ENVDRIFT` column showing whether the version predates the environment's current generation (see [environment updates and drift](/docs/usage/function/versions-lifecycle/#environment-updates-and-drift)).
 It also adds the `DESCRIPTION` recorded at publish time.
 `-o name` prints one version name per line, for scripting; `-o json` / `-o yaml` print the full objects.
 
@@ -307,7 +307,7 @@ function alias 'prod' updated
 ```
 
 `--weight` requires `--secondary-version`, and `--clear-weight` drops the split (it wins if combined with other flags in the same call).
-To have Fission step the weight for you based on error rates, drive the split with a [canary config over the alias]({{% ref "versions-lifecycle.md#canary-rollouts-over-an-alias" %}}).
+To have Fission step the weight for you based on error rates, drive the split with a [canary config over the alias](/docs/usage/function/versions-lifecycle/#canary-rollouts-over-an-alias).
 
 ## Instant rollback
 
@@ -361,7 +361,7 @@ You have two options:
 
 ## Declarative aliases and digest pinning
 
-Aliases are ordinary objects in a [spec directory]({{% ref "/docs/usage/spec/_index.md" %}}), so a Git repository can own them:
+Aliases are ordinary objects in a [spec directory](/docs/usage/spec/), so a Git repository can own them:
 
 ```yaml
 apiVersion: fission.io/v1
@@ -406,7 +406,7 @@ Versions themselves are deliberately **not** spec-managed: the cluster mints the
 
 ## Related
 
-- [Version lifecycle and interactions]({{% ref "versions-lifecycle.md" %}}) — automatic publishing, retention, environment drift, and how versions interact with async invocation, canaries, and state.
-- [Canary deployments]({{% ref "canary-deployments.md" %}}) — automated, metrics-driven weight stepping.
-- [Declarative specs]({{% ref "/docs/usage/spec/_index.md" %}}) — the `fission spec` workflow that can own aliases.
-- [Create and run functions]({{% ref "functions.en.md" %}}) — the everyday function workflow.
+- [Version lifecycle and interactions](/docs/usage/function/versions-lifecycle/) — automatic publishing, retention, environment drift, and how versions interact with async invocation, canaries, and state.
+- [Canary deployments](/docs/usage/function/canary-deployments/) — automated, metrics-driven weight stepping.
+- [Declarative specs](/docs/usage/spec/) — the `fission spec` workflow that can own aliases.
+- [Create and run functions](/docs/usage/function/functions/) — the everyday function workflow.

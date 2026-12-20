@@ -13,11 +13,11 @@ For development, use the bundled embedded driver.
 For production, point the external driver at a database you already run.
 
 The statestore is what makes Fission's newer durable features possible.
-Starting with Fission {{< release-version >}}, several subsystems build on it:
+In the v1.28 preview, several subsystems build on it:
 
-- **[Durable Workflows]({{% ref "/docs/usage/workflows/_index.md" %}})** record every step of a run in the event log, so a run survives a controller restart and resumes exactly where it stopped.
-- **[Asynchronous invocation]({{% ref "/docs/usage/function/async-invocation.md" %}})** enqueues each fire-and-forget call on the queue and delivers it in the background with retries and a dead-letter queue.
-- **[Function state]({{% ref "/docs/usage/function/keyed-state.md" %}})** gives a function a private keyspace of durable key/value entries — counters, sessions, carts, agent memory — with no external Redis or database.
+- **[Durable Workflows](/docs/usage/workflows/)** record every step of a run in the event log, so a run survives a controller restart and resumes exactly where it stopped.
+- **[Asynchronous invocation](/docs/usage/function/async-invocation/)** enqueues each fire-and-forget call on the queue and delivers it in the background with retries and a dead-letter queue.
+- **[Function state](/docs/usage/function/keyed-state/)** gives a function a private keyspace of durable key/value entries — counters, sessions, carts, agent memory — with no external Redis or database.
 - **Eventing** uses the event log and queue as its zero-broker transport.
 
 The statestore is off by default.
@@ -34,8 +34,8 @@ flowchart TB
     queue["Queue (visibility timeout)"]:::store
   end
   driver["Driver"]:::fission
-  embedded["SQLite on a PVC<br/>(embedded)"]:::pod
-  external["Postgres via DSN Secret<br/>(external)"]:::pod
+  embedded["SQLite on a PVC<br/>(embedded)"]:::store
+  external["Postgres via DSN Secret<br/>(external)"]:::store
 
   wf --> log
   async --> queue
@@ -48,7 +48,6 @@ flowchart TB
   driver -->|"external"| external
 
   classDef fission fill:#e8f0fe,stroke:#2d70de,color:#1f2a43
-  classDef pod fill:#e6f7f1,stroke:#11a37f,color:#1f2a43,stroke-dasharray:5 3
   classDef store fill:#fff7e0,stroke:#dba514,color:#1f2a43,stroke-dasharray:5 3
 ```
 
@@ -71,7 +70,7 @@ The KEDA PostgreSQL scaler reads the backlog directly from the database and cann
 ## Enable the statestore
 
 The statestore is **off by default**.
-Enable it and pick a mode with Helm values.
+Choose a mode in the [Helm chart values](https://github.com/fission/fission/blob/main/charts/fission-all/values.yaml).
 
 Embedded (SQLite on a PVC — development):
 
@@ -80,10 +79,11 @@ helm upgrade --install fission fission-charts/fission-all \
   --namespace fission \
   --set statestore.enabled=true \
   --set statestore.mode=embedded \
-  --set statestore.embedded.size=1Gi
+  --set statestore.embedded.storageSize=1Gi
 ```
 
-External (Postgres — production): create a Secret holding the DSN, then point the chart at it:
+For external mode, set `POSTGRES_DSN` to your Postgres connection string.
+Store it in a Secret and tell Helm which Secret to use.
 
 ```bash
 kubectl create secret generic statestore-postgres \
@@ -93,18 +93,19 @@ kubectl create secret generic statestore-postgres \
 helm upgrade --install fission fission-charts/fission-all \
   --namespace fission \
   --set statestore.enabled=true \
-  --set statestore.mode=external
+  --set statestore.mode=external \
+  --set statestore.external.existingSecret=statestore-postgres
 ```
 
 | Helm value | Default | Meaning |
 | --- | --- | --- |
 | `statestore.enabled` | `false` | Provision the statestore. Required by workflows, async invocation, and eventing. |
-| `statestore.mode` | `embedded` | `embedded` (SQLite on a PVC) or `external` (a Postgres DSN Secret). |
-| `statestore.embedded.size` | `1Gi` | Size of the PVC backing the embedded SQLite file. |
-| `statestore.external` | — | Name of the DSN Secret for external mode (defaults to `statestore-postgres`, key `dsn`). |
+| `statestore.mode` | Empty | `embedded` (SQLite on a PVC) or `external` (a Postgres DSN Secret). |
+| `statestore.embedded.storageSize` | `1Gi` | Size of the PVC backing the embedded SQLite file. |
+| `statestore.external.existingSecret` | Empty | Name of a Secret with the Postgres connection string in the `dsn` key. |
 
 ## Related
 
-- [Durable Workflows]({{% ref "/docs/usage/workflows/_index.md" %}}) — multi-step orchestration recorded in the event log.
-- [Asynchronous Invocation]({{% ref "/docs/usage/function/async-invocation.md" %}}) — fire-and-forget calls delivered from the queue.
-- [Architecture overview]({{% ref "/docs/architecture/_index.md" %}}) — how the statestore sits alongside the other components.
+- [Durable Workflows](/docs/usage/workflows/) — multi-step orchestration recorded in the event log.
+- [Asynchronous Invocation](/docs/usage/function/async-invocation/) — fire-and-forget calls delivered from the queue.
+- [Architecture overview](/docs/architecture/) — how the statestore sits alongside the other components.

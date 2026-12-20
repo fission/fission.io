@@ -44,7 +44,7 @@ VERSIONING:
   Versioning: disabled
 ```
 
-For a function with [versioning]({{% ref "versions-aliases.md" %}}) enabled, the `VERSIONING` section lists the mode, the version count, and the aliases.
+For a function with [versioning](/docs/usage/function/versions-aliases/) enabled, the `VERSIONING` section lists the mode, the version count, and the aliases.
 
 The **`Invocable`** line answers "can I call this right now?":
 

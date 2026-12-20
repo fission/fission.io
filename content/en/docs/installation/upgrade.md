@@ -7,16 +7,25 @@ description: >
 
 {{% notice info %}}
 Zero-downtime upgrades are the goal of Fission's upgrade design ([issue #1856](https://github.com/fission/fission/issues/1856)).
-Recent releases ship rollout defaults that keep warm function traffic serving while the control plane rolls.
 Fission does not yet test or guarantee zero downtime for every request, so schedule upgrades in a low-traffic window when that matters.
 {{% /notice %}}
 
 ## Upgrade to the latest Fission version
 
-**Every upgrade needs two steps, in order: update the CLI, then upgrade the chart.**
-Starting with Fission {{< release-version >}}, `helm upgrade` applies the matching CRDs itself through a pre-upgrade hook.
-You need a separate CRD step only when you opt out.
-Check the version-specific sections below for anything extra your target release requires.
+For releases through v1.27, replace the CRDs, update the CLI, then upgrade the chart.
+Check the version-specific instructions for your target release before you start.
+
+### Replace the CRDs {#upgradereplace-the-crds}
+
+Releases before v1.28.0 require this step.
+The [v1.28 preview](#upgrade-to-128x-release) applies CRDs during the Helm upgrade unless you set `crds.mode=none`.
+
+Apply the CRDs for your target release.
+For {{< release-version >}}, run this command.
+
+```sh
+kubectl replace -k "github.com/fission/fission/crds/v1?ref={{% release-version %}}"
+```
 
 ### Install the latest Fission CLI
 
@@ -33,16 +42,6 @@ helm repo update
 helm upgrade --namespace $FISSION_NAMESPACE fission fission-charts/fission-all
 ```
 
-With the default `crds.mode=hook`, the chart's [pre-upgrade checks](#pre-upgrade-checks) Job applies the target version's CRDs before any component rolls.
-
-If you set `crds.mode=none` because your organization does not grant CRD write to a chart, apply the CRD manifest yourself **before** the `helm upgrade`:
-
-```sh
-kubectl replace -k "github.com/fission/fission/crds/v1?ref={{% release-version %}}"
-```
-
-Releases before v1.28.0 always need this manual CRD step.
-
 _See [configuration](#configuration) below._
 
 ### Verify the upgrade
@@ -55,6 +54,11 @@ fission check
 ```
 
 ## What happens during an upgrade
+
+{{% notice info %}}
+The rollout behavior and settings below describe the v1.28 preview.
+For the current release, see [Upgrade to 1.27.x](/docs/installation/upgrade/#upgrade-to-127x-release).
+{{% /notice %}}
 
 `helm upgrade` replaces the Fission control-plane pods, not your function pods.
 
@@ -148,15 +152,13 @@ Raising the grace period alone does nothing: the drain still stops at `gracefulS
 
 ## Upgrade to 1.28.x release
 
-v1.28.0 flips the chart's rollout-posture defaults so that upgrades keep warm traffic serving:
+The v1.28 preview changes how the chart handles upgrades.
 
 - The **router** and the **webhook** default to two replicas each, with surge rollouts and PodDisruptionBudgets.
 - The chart applies **CRDs** itself through the pre-upgrade hook (`crds.mode: hook`), so the manual `kubectl` CRD step is no longer part of the routine upgrade.
 
 Small-footprint installs (kind, single node) can set `router.replicas=1` and `webhook.replicas=1` to keep the previous footprint; the PodDisruptionBudgets drop automatically at one replica.
 Set `crds.mode=none` to keep delivering CRDs yourself.
-
-See the [v1.28.0 release notes](/docs/releases/v1.28.0/#upgrade-notes) for the full list of changes.
 
 ## Upgrade to 1.27.x release
 

@@ -8,7 +8,7 @@ description: >
 **Three runnable workflows in the [examples repository](https://github.com/fission/examples/tree/main/miscellaneous/workflows) cover the full state-type palette.**
 
 Each directory has the `workflow.yaml`, the functions it calls, and sample inputs, plus a README with the deploy steps.
-Read them alongside the [authoring reference]({{% ref "authoring.md" %}}).
+Read them alongside the [authoring reference](/docs/usage/workflows/authoring/).
 
 ## Order pipeline — Parallel, Choice, retry, catch
 
@@ -16,7 +16,7 @@ An e-commerce checkout: validate an order, then screen it for fraud and stock **
 A `Choice` routes on the results.
 Charging the card includes **retry and a catch for declines**.
 Every failure converges onto one rejection path.
-It is the flagship example — the one the [`stateDiagram`]({{% ref "_index.md" %}}#state-types) on the overview page is drawn from.
+It is the flagship example — the one the [`stateDiagram`](/docs/usage/workflows/#state-types) on the overview page is drawn from.
 
 - **Shows:** `Parallel` with an ordered join, data-driven `Choice`, `Task` `retry` for transient gateway errors, and `catch` on a typed `PaymentDeclined` error.
 - **Inputs:** `happy`, `invalid`, `high-fraud`, `out-of-stock`, `declined-card`, `flaky-gateway` — one per route through the machine.
@@ -45,5 +45,5 @@ The run consumes no pod, memory, or connection while waiting — the timer lives
 
 ## Related
 
-- [Authoring workflows]({{% ref "authoring.md" %}}) — the fields these examples use.
-- [Run and inspect]({{% ref "run-and-inspect.md" %}}) — run them and trace where each input lands.
+- [Authoring workflows](/docs/usage/workflows/authoring/) — the fields these examples use.
+- [Run and inspect](/docs/usage/workflows/run-and-inspect/) — run them and trace where each input lands.

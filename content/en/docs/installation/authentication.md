@@ -81,8 +81,8 @@ On GitOps renderers (Argo CD, Flux), set `authentication.existingSecret` to a Se
 Those run `helm template`, where the chart cannot preserve the generated `password` and `jwtSigningKey` across syncs.
 Each sync would mint fresh values and invalidate issued tokens.
 
-See the [installation guide]({{% ref "_index.en.md" %}}) if you install Fission for the first time.
-See the [Upgrade Guide]({{% ref "upgrade.md" %}}) if you upgrade from an older version.
+See the [installation guide](/docs/installation/) if you install Fission for the first time.
+See the [Upgrade Guide](/docs/installation/upgrade/) if you upgrade from an older version.
 
 ## Generating Auth Token
 
@@ -94,7 +94,7 @@ export FISSION_PASSWORD=$(kubectl get secrets/router --template={{.data.password
 export FISSION_AUTH_TOKEN=$(fission token create --username $FISSION_USERNAME --password $FISSION_PASSWORD)
 ```
 
-See the [`fission token create`]({{% ref "../reference/fission-cli/fission_token_create.md" %}}) reference for more on generating tokens.
+See the [`fission token create`](/docs/reference/fission-cli/fission_token_create/) reference for more on generating tokens.
 
 All API calls to Fission functions now use the generated token for authentication.
 A malformed token causes the API call to fail with an error.

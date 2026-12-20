@@ -12,7 +12,7 @@ Nothing it writes to memory survives the request, and two requests may land on t
 Many things must persist between requests: a per-user counter, a shopping cart, a login session, a rate limit, an AI agent's conversation history.
 Each usually means standing up Redis or a database, wiring its connection string into every environment image, and re-implementing tenancy and quotas per team.
 
-Starting with Fission {{< release-version >}}, a function can opt into a **keyed state API** instead.
+In the v1.28 preview, a function can opt into a **keyed state API** instead.
 It gets a private keyspace of versioned key/value entries.
 Fission injects a local HTTP endpoint into the pod, along with a scoped token, so the function can reach it.
 Your code shrinks to `get` / `set` / `delete` / `list` against `localhost`-speed HTTP — portable across environments, with no client library and no secret to manage.
@@ -33,12 +33,13 @@ flowchart TB
 
 ## Prerequisites
 
-Function state is **off by default** and stores its data on the [statestore]({{% ref "/docs/architecture/statestore.md" %}}):
+Function state is **off by default** and stores its data on the [statestore](/docs/architecture/statestore/):
 
 ```bash
 helm upgrade --install fission fission-charts/fission-all \
   --namespace fission \
   --set statestore.enabled=true \
+  --set statestore.mode=embedded \
   --set functionState.enabled=true
 ```
 
@@ -78,8 +79,8 @@ You present the token as a bearer header along with the namespace and keyspace i
 There is no client library to install — it is plain HTTP.
 A ~20-line helper is all any language needs.
 
-{{< tabs >}}
-{{< tab "Node.js" >}}
+{{< tabpane text=true >}}
+{{% tab "Node.js" %}}
 ```javascript
 const fs = require('fs');
 
@@ -111,8 +112,8 @@ function stateClient() {
   };
 }
 ```
-{{< /tab >}}
-{{< tab "Python" >}}
+{{% /tab %}}
+{{% tab "Python" %}}
 ```python
 import json, os, urllib.request
 
@@ -152,8 +153,8 @@ def state_client():
 
     return Client()
 ```
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 ## Practical patterns
 
@@ -263,7 +264,7 @@ fission function state delete  --name cart --key demo-cart
 
 ## Lifecycle, limits, and cleanup
 
-- **State is shared across [function versions]({{% ref "versions-aliases.md" %}}).**
+- **State is shared across [function versions](/docs/usage/function/versions-aliases/).**
   The keyspace belongs to the function, not to any one published version.
   Repointing or rolling back an alias rolls back code — never data.
   Both sides of a weighted split read and write the same keyspace.

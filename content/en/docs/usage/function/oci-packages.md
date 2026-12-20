@@ -254,12 +254,12 @@ $ kubectl logs <function-pod> -c fetcher -n default | grep -i "error extracting 
 
 {{% notice warning %}}
 Fission does not validate that the referenced secrets exist or hold working credentials — a missing or wrong secret surfaces only at pull time.
-With [image volumes](#kubernetes-image-volumes) active (the default on Kubernetes 1.33+), the **kubelet** performs the pull using the same two secret sources (the pod inherits both), so the same setup keeps working.
+With [image volumes](/docs/usage/function/oci-packages/#kubernetes-image-volumes) active (the default on Kubernetes 1.33+), the **kubelet** performs the pull using the same two secret sources (the pod inherits both), so the same setup keeps working.
 Pull errors then appear as pod events (`kubectl describe pod`, `ErrImagePull`) rather than fetcher logs.
 {{% /notice %}}
 
 The kubelet pulls runtime/environment images independently of package images.
-For those, see [Pull an Image From a Private Registry]({{% ref "/docs/usage/function/private-registry.md" %}}).
+For those, see [Pull an Image From a Private Registry](/docs/usage/function/private-registry/).
 
 #### Insecure (plain-HTTP) registries
 

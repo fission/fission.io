@@ -8,7 +8,7 @@ description: >
 
 **How function versions are minted automatically, how old ones are cleaned up, what an environment update means for rollback, and how every other Fission feature behaves when traffic flows through an alias.**
 
-This page continues from [Function versions and aliases]({{% ref "versions-aliases.md" %}}), which covers publishing, aliases, routing, and rollback.
+This page continues from [Function versions and aliases](/docs/usage/function/versions-aliases/), which covers publishing, aliases, routing, and rollback.
 
 ## Automatic publishing
 
@@ -30,7 +30,7 @@ On `fn create` there is nothing to clear yet, so omitting `--versioning` and pas
 Pass `--versioning` in the same command, or add `--retain-versions` on its own once the function already carries a `versioning` block.
 `--retain-versions` is distinct from `--retainpods`, which controls how many specialized pods stay warm — not how many function versions are kept.
 
-The same fields are also settable directly on the function's spec — in a [spec file]({{% ref "/docs/usage/spec/_index.md" %}}) or with `kubectl patch`, if you'd rather manage it that way:
+The same fields are also settable directly on the function's spec — in a [spec file](/docs/usage/spec/) or with `kubectl patch`, if you'd rather manage it that way:
 
 ```yaml
 apiVersion: fission.io/v1
@@ -149,14 +149,14 @@ Every path has a defined relationship with aliases and versions:
 | --- | --- |
 | HTTP trigger | Resolved at **request time**: repointing the alias redirects the very next request. |
 | Message queue, timer, and Kubernetes watch triggers | Resolved at **delivery/firing time**: the invocation runs whatever the alias points at when the event fires, so you upgrade consumers by moving the alias — without redeploying any trigger. |
-| [MCP tools]({{% ref "mcp-tools.md" %}}) | Resolved at **call time**, like HTTP: an LLM agent's tool call runs the alias's current target. |
-| [Async invocation]({{% ref "async-invocation.md" %}}) retries | Pinned at **enqueue time**: an async invocation records the version it resolved to when accepted, and every retry re-runs that same version — retries stay deterministic even across a rollback. |
-| [Keyed state]({{% ref "keyed-state.md" %}}) | **Shared across versions**: state belongs to the function, not to a version, so a rollback rolls back code, never data. |
+| [MCP tools](/docs/usage/function/mcp-tools/) | Resolved at **call time**, like HTTP: an LLM agent's tool call runs the alias's current target. |
+| [Async invocation](/docs/usage/function/async-invocation/) retries | Pinned at **enqueue time**: an async invocation records the version it resolved to when accepted, and every retry re-runs that same version — retries stay deterministic even across a rollback. |
+| [Keyed state](/docs/usage/function/keyed-state/) | **Shared across versions**: state belongs to the function, not to a version, so a rollback rolls back code, never data. |
 | Sticky sessions | A session key stays on **one version** through a weighted split, so a user is not bounced between old and new behavior mid-session. |
 
 ## Canary rollouts over an alias
 
-A weighted alias is the manual form of a canary; a [CanaryConfig]({{% ref "canary-deployments.md" %}}) automates the stepping.
+A weighted alias is the manual form of a canary; a [CanaryConfig](/docs/usage/function/canary-deployments/) automates the stepping.
 When the canary's HTTP trigger references an alias, `--newfn` and `--oldfn` name two **versions** of the alias's function (see `fission fn versions`) — not two functions:
 
 ```bash
@@ -178,7 +178,7 @@ The classic pattern keeps working unchanged.
 
 ## Related
 
-- [Function versions and aliases]({{% ref "versions-aliases.md" %}}) — publishing, aliases, weighted splits, rollback, and GitOps workflows.
-- [Canary deployments]({{% ref "canary-deployments.md" %}}) — the full canary reference, including the metrics setup.
-- [Asynchronous invocation]({{% ref "async-invocation.md" %}}) — durable fire-and-forget delivery.
-- [Function state]({{% ref "keyed-state.md" %}}) — durable per-key state shared by all versions of a function.
+- [Function versions and aliases](/docs/usage/function/versions-aliases/) — publishing, aliases, weighted splits, rollback, and GitOps workflows.
+- [Canary deployments](/docs/usage/function/canary-deployments/) — the full canary reference, including the metrics setup.
+- [Asynchronous invocation](/docs/usage/function/async-invocation/) — durable fire-and-forget delivery.
+- [Function state](/docs/usage/function/keyed-state/) — durable per-key state shared by all versions of a function.

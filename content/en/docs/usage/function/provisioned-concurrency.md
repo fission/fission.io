@@ -12,7 +12,7 @@ Cron-scheduled windows raise or lower that floor for known traffic patterns.
 The poolmgr warm pool is generic: pods idle without your code loaded.
 The first request per pod pays package fetch and load.
 The idle reaper un-warms quiet functions, so off-hours traffic pays that cold start again.
-Starting with Fission {{< release-version >}}, provisioned concurrency removes that cold start for opted-in functions.
+In the v1.28 preview, provisioned concurrency removes that cold start for opted-in functions.
 The executor specializes pods eagerly, exempts them from the idle reaper, and publishes them to the router.
 Requests within the floor always hit a warm pod.
 Requests beyond the floor behave exactly as before: they pay a normal on-demand cold start.

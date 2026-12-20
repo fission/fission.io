@@ -11,10 +11,10 @@ description: >
 A normal invocation is synchronous: the caller holds the connection open until the function returns a response.
 That is wrong for work that is slow, spiky, or must not be lost if a caller disconnects.
 Examples: sending email, processing an upload, calling a rate-limited third party.
-Starting with Fission {{< release-version >}}, an asynchronous invocation hands that work to Fission and returns right away.
+In the v1.28 preview, an asynchronous invocation hands that work to Fission and returns right away.
 
 The caller sends `X-Fission-Invoke-Mode: async` (or uses `fission fn test --async`).
-The router **enqueues** the call on the [statestore]({{% ref "/docs/architecture/statestore.md" %}}) queue and returns **`202 Accepted`** with a durable invocation id.
+The router **enqueues** the call on the [statestore](/docs/architecture/statestore/) queue and returns **`202 Accepted`** with a durable invocation id.
 A background worker then delivers it — retrying transient failures, dead-lettering what it cannot deliver, and optionally invoking a destination function with the result.
 
 ```mermaid
@@ -35,7 +35,7 @@ flowchart TB
 
 ## Prerequisites
 
-Asynchronous invocation is **off by default** and needs the [statestore]({{% ref "/docs/architecture/statestore.md" %}}) for its durable queue:
+Asynchronous invocation is **off by default** and needs the [statestore](/docs/architecture/statestore/) for its durable queue:
 
 ```bash
 helm upgrade --install fission fission-charts/fission-all \
@@ -59,7 +59,7 @@ Accepted (202)
 invocationId: asyncinv/8f2c1a9e4b7d3c2a9f1e6b5d4c3a2b1f
 ```
 
-Any HTTP caller can do the same by setting the header on a request to the function's [HTTP trigger]({{% ref "/docs/usage/triggers/http-trigger.md" %}}):
+Any HTTP caller can do the same by setting the header on a request to the function's [HTTP trigger](/docs/usage/triggers/http-trigger/):
 
 ```bash
 curl -XPOST -H "X-Fission-Invoke-Mode: async" \
@@ -71,7 +71,7 @@ curl -XPOST -H "X-Fission-Invoke-Mode: async" \
 ```
 
 {{% notice info %}}
-When [authentication]({{% ref "/docs/installation/authentication.md" %}}) is enabled, set `FISSION_INTERNAL_AUTH_SECRET` so the CLI signs the internal invocation.
+When [authentication](/docs/installation/authentication/) is enabled, set `FISSION_INTERNAL_AUTH_SECRET` so the CLI signs the internal invocation.
 {{% /notice %}}
 
 ## Delivery guarantees and retries
@@ -92,7 +92,7 @@ fission fn update --name resize-image \
 | `--async-max-age` | Maximum age of an invocation before dead-lettering, regardless of attempts. |
 
 {{% notice info %}}
-When the function is invoked through a [function alias]({{% ref "versions-aliases.md" %}}), the invocation is pinned to the version resolved at enqueue time.
+When the function is invoked through a [function alias](/docs/usage/function/versions-aliases/), the invocation is pinned to the version resolved at enqueue time.
 Retries re-run that same version even if the alias moves or is rolled back in between, so retries stay deterministic.
 {{% /notice %}}
 
@@ -150,13 +150,13 @@ A burst of enqueued work spins up more delivery capacity, then idles back down w
 {{% notice warning %}}
 Autoscaling requires `statestore.mode=external` (Postgres).
 The KEDA PostgreSQL scaler reads the backlog from the database directly and cannot see the embedded SQLite file.
-See [Statestore]({{% ref "/docs/architecture/statestore.md" %}}).
+See [Statestore](/docs/architecture/statestore/).
 {{% /notice %}}
 
 ## Related
 
-- [Statestore]({{% ref "/docs/architecture/statestore.md" %}}) — the durable queue behind async delivery.
-- [Function versions and aliases]({{% ref "versions-aliases.md" %}}) — async retries pin the version resolved at enqueue time.
-- [Durable Workflows]({{% ref "/docs/usage/workflows/_index.md" %}}) — orchestrate multiple functions with the same durable substrate.
-- [Create and run functions]({{% ref "functions.en.md" %}}) — the everyday function workflow.
-- [Custom Resource Definition Specification]({{% ref "/docs/reference/crd-reference.md" %}}) — the async delivery fields on the `Function` resource.
+- [Statestore](/docs/architecture/statestore/) — the durable queue behind async delivery.
+- [Function versions and aliases](/docs/usage/function/versions-aliases/) — async retries pin the version resolved at enqueue time.
+- [Durable Workflows](/docs/usage/workflows/) — orchestrate multiple functions with the same durable substrate.
+- [Create and run functions](/docs/usage/function/functions/) — the everyday function workflow.
+- [Custom Resource Definition Specification](/docs/reference/crd-reference/) — the async delivery fields on the `Function` resource.

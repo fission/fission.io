@@ -9,8 +9,8 @@ description: >
 Each state invokes a function, branches on data, waits, or terminates.**
 
 This page is the field reference.
-For the concepts, see [Workflows]({{% ref "/docs/concepts/workflows.md" %}}).
-To run and inspect what you author, see [Run and inspect]({{% ref "run-and-inspect.md" %}}).
+For the concepts, see [Workflows](/docs/concepts/workflows/).
+To run and inspect what you author, see [Run and inspect](/docs/usage/workflows/run-and-inspect/).
 
 ## Manifest skeleton
 
@@ -211,6 +211,6 @@ fission workflow validate -f workflow.yaml
 
 ## Related
 
-- [Run and inspect]({{% ref "run-and-inspect.md" %}}) — create, run, and trace what you author here.
-- [Examples]({{% ref "examples.md" %}}) — these fields assembled into three complete workflows.
-- [Workflow CLI reference]({{% ref "/docs/reference/fission-cli/fission_workflow.md" %}}) — every command and flag.
+- [Run and inspect](/docs/usage/workflows/run-and-inspect/) — create, run, and trace what you author here.
+- [Examples](/docs/usage/workflows/examples/) — these fields assembled into three complete workflows.
+- [Workflow CLI reference](/docs/reference/fission-cli/fission_workflow/) — every command and flag.

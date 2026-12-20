@@ -7,7 +7,7 @@ description: >
 
 **Manage a workflow definition with `fission workflow`, start executions with `workflow run`, and trace each execution with the `workflow runs` subgroup.**
 
-This page assumes you have a manifest — see [Authoring workflows]({{% ref "authoring.md" %}}) — and that workflows are [enabled]({{% ref "_index.md" %}}#prerequisites).
+This page assumes you have a manifest — see [Authoring workflows](/docs/usage/workflows/authoring/) — and that workflows are [enabled](/docs/usage/workflows/#prerequisites).
 
 ## Manage the definition
 
@@ -86,6 +86,6 @@ In a run overlay, states that only route (a `Choice`) emit no step events and ar
 
 ## Related
 
-- [Authoring workflows]({{% ref "authoring.md" %}}) — the manifest these commands operate on.
-- [Examples]({{% ref "examples.md" %}}) — runnable workflows with sample inputs.
-- [Workflow CLI reference]({{% ref "/docs/reference/fission-cli/fission_workflow.md" %}}) — every command and flag.
+- [Authoring workflows](/docs/usage/workflows/authoring/) — the manifest these commands operate on.
+- [Examples](/docs/usage/workflows/examples/) — runnable workflows with sample inputs.
+- [Workflow CLI reference](/docs/reference/fission-cli/fission_workflow/) — every command and flag.

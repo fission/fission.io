@@ -32,7 +32,7 @@ Every invocation is a new run.
 
 ## What makes it durable
 
-Every step a run takes — scheduled, succeeded, failed, retried, a timer fired, branches joined — is appended to an event log in the [statestore]({{% ref "/docs/architecture/statestore.md" %}}) using compare-and-swap.
+Every step a run takes — scheduled, succeeded, failed, retried, a timer fired, branches joined — is appended to an event log in the [statestore](/docs/architecture/statestore/) using compare-and-swap.
 The log is the single source of truth for where a run is.
 The engine's own state is derived: it rebuilds a run's position by folding its event log, then decides the next step.
 
@@ -74,7 +74,7 @@ A workflow is built from a small set of state types:
 - **Wait** — pause the run durably for a set duration.
 - **Succeed** / **Fail** — terminate the run.
 
-See [Authoring workflows]({{% ref "/docs/usage/workflows/authoring.md" %}}) for the full field reference.
+See [Authoring workflows](/docs/usage/workflows/authoring/) for the full field reference.
 
 ## When to use a workflow
 
@@ -83,11 +83,11 @@ Good signals include parallelism, conditional routing, retries, durable waits, o
 
 Prefer the simpler tools when they fit:
 
-- A single function, possibly async, is enough for one unit of work — see [Asynchronous invocation]({{% ref "/docs/usage/function/async-invocation.md" %}}).
-- Independent event-driven reactions are better modeled as separate [triggers]({{% ref "/docs/concepts/triggers.md" %}}).
+- A single function, possibly async, is enough for one unit of work — see [Asynchronous invocation](/docs/usage/function/async-invocation/).
+- Independent event-driven reactions are better modeled as separate [triggers](/docs/concepts/triggers/).
 
 ## Related
 
-- [Workflows usage guide]({{% ref "/docs/usage/workflows/_index.md" %}}) — enable, author, run, and inspect workflows.
-- [Statestore]({{% ref "/docs/architecture/statestore.md" %}}) — the durable event log a run is recorded in.
-- [Functions]({{% ref "/docs/concepts/functions.md" %}}) — the steps a workflow orchestrates.
+- [Workflows usage guide](/docs/usage/workflows/) — enable, author, run, and inspect workflows.
+- [Statestore](/docs/architecture/statestore/) — the durable event log a run is recorded in.
+- [Functions](/docs/concepts/functions/) — the steps a workflow orchestrates.
