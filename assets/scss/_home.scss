@@ -1,0 +1,187 @@
+.home-width {
+  width: min(90%, 86rem);
+  margin-inline: auto;
+}
+
+.td-home {
+  .td-navbar-container {
+    max-width: 89rem;
+    margin-inline: auto;
+  }
+  .td-default { padding: 0; }
+  .td-footer { margin-inline: 0; }
+  h2 {
+    font-size: clamp(1.7rem, 2.75vw, 2.65rem);
+    letter-spacing: -0.025em;
+    font-weight: 900;
+    margin-bottom: 1.25rem;
+  }
+  main a { text-underline-offset: 0.2em; }
+}
+
+.home-split {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.07fr;
+  gap: 4%;
+  padding-block: clamp(3rem, 4vw, 5rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+
+  p { max-width: 49ch; }
+  p code { color: #4c2c91; }
+  a { font-weight: 700; }
+}
+
+.home-hero {
+  color: white;
+  background: radial-gradient(ellipse at 64% 60%, #50269a, transparent 57%), #291661;
+  .home-width {
+    width: min(85%, 82rem);
+    padding-block: 1.5rem;
+  }
+  h1 {
+    color: inherit;
+    font-size: clamp(2rem, 4.2vw, 4.1rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-block: 1.4rem;
+    text-wrap: balance;
+  }
+  p { font-size: 1.08em; line-height: 1.4; }
+  img { width: 100%; height: auto; margin-top: 1rem; }
+  a {
+    color: inherit;
+    font-weight: 400;
+    text-decoration-color: #cdbbff;
+    &:hover { text-decoration-thickness: 2px; }
+  }
+  .home-release { color: #e5dbff; font-size: 0.92em; font-weight: 700; }
+
+  @media (min-width: 768px) { padding-top: 4rem; }
+}
+
+.home-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(1.25rem, 3vw, 3rem);
+  margin-top: 1.75rem;
+  .home-start {
+    background: white;
+    color: #341473;
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 0.4rem;
+    padding: 0.6em 1.85em;
+    &:hover { background: #eeeaff; }
+  }
+}
+
+.home-languages {
+  border-bottom: 1px solid #dbe1ec;
+  .home-width {
+    display: flex;
+    justify-content: space-around;
+    padding-block: 1.7rem;
+    align-items: center;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    color: $primary;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    font-weight: 700;
+    gap: 0.65rem;
+    text-decoration: none;
+    min-height: 44px;
+    &:hover { text-decoration: underline; }
+    &:last-child {
+      color: #341473;
+      border-left: 1px solid #ccd2de;
+      padding-left: 3%;
+    }
+  }
+  img { object-fit: contain; }
+}
+
+.home-code {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: #192044;
+  color: #fff;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+
+  > div:first-child {
+    padding: 0.5em 1.65em;
+    font-weight: 700;
+    background: #303664;
+  }
+  pre {
+    margin: 0;
+    padding: 1.5em 1.8em;
+    line-height: 1.85;
+    font-size: 0.95em;
+    white-space: pre;
+  }
+  span { color: #ea9aff; }
+  b { color: #89dbff; font-weight: normal; }
+  em { color: #ffd78c; font-style: normal; }
+  .td-click-to-copy {
+    position: absolute;
+    right: 0.8em;
+    top: 0.35em;
+    font-size: 1em;
+    color: white;
+    &::after {
+      content: " Copy";
+      font: 0.9em $font-family-sans-serif;
+    }
+    &:hover { background: #454d83; }
+    &:focus-visible { outline: 2px solid white; }
+  }
+}
+
+.home-guides { background: #f5f7fc; }
+.home-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li + li { border-top: 1px solid #dbe1ec; }
+  a {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding-block: 0.8rem;
+    text-decoration: none;
+    &::after { content: "→"; }
+    &:hover { text-decoration: underline; }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .home-languages {
+    .home-width { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding-block: 1rem; }
+    a { justify-content: center; gap: 0.3rem; }
+    img { width: 28px; height: 28px; }
+    a:last-child { grid-column: 1 / -1; padding-left: 0; border: 0; }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .home-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+  }
+  .home-hero {
+    .home-width { width: 90%; padding-block: 2rem 1.5rem; }
+    img { width: min(85%, 21rem); justify-self: center; }
+    h1 { font-size: clamp(1.9rem, 9.6vw, 3rem); }
+    p { font-size: 1em; }
+  }
+  .home-actions .home-start { padding-inline: 1.15em; }
+  .home-code pre { padding-inline: 1em; font-size: 0.86em; }
+}

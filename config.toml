@@ -76,14 +76,11 @@ id = ""
 
 # Language configuration
 
-[languages]
 [languages.en]
+label = "English"
+
 [languages.en.params]
 description = "Fast Serverless Functions for Kubernetes"
-languageName = "English"
-title = "Fission"
-# Weight used for sorting.
-weight = 1
 
 # Everything below this are Site Params
 
@@ -163,33 +160,6 @@ github = 'fission'
 slackurl = "/slack"
 twitter = 'fissionio'
 
-[[params.whatsnew]]
-badge = 'RELEASE'
-body = 'Fission v1.27.0 is out! Zero-restart multi-namespace tenancy with per-namespace isolation, plus a developer toolkit — invocation correlation and failure attribution, fission function describe, and local development with run-local.'
-heading = 'Announcing Fission v1.27.0'
-[params.whatsnew.button]
-hero_class = 'mid'
-text = 'Read Release Notes'
-url = '/docs/releases/v1.27.0/'
-
-[[params.whatsnew]]
-badge = 'BLOG'
-body = 'Learn how to use Fission functions with PostgreSQL database.'
-heading = 'Fission Functions with PostgreSQL Sample'
-[params.whatsnew.button]
-hero_class = 'mid-2'
-text = 'Read More'
-url = '/blog/how-to-use-postgresql-database-with-fission-functions/'
-
-[[params.whatsnew]]
-badge = 'BLOG'
-body = 'Tutorial to deploy Next.js applications with Fission.'
-heading = 'Next.js Application with Fission'
-[params.whatsnew.button]
-hero_class = 'mid-2'
-text = 'REad More'
-url = '/blog/serverless-next.js-example-blog-with-fission/'
-
 # User interface configuration
 [params.ui]
 #  Set to true to disable breadcrumb navigation.
@@ -246,7 +216,7 @@ priority = 0.5
 
 # LLM-friendly outputs.
 # LLMS is defined by Docsy (text/plain, baseName "llms") and rendered by its
-# layouts/index.llms.txt -> serves /llms.txt, a markdown site index for AI agents.
+# layouts/all.llms.txt -> serves /llms.txt, a markdown site index for AI agents.
 # The "markdown" format renders every page through Docsy's layouts/all.md ->
 # serves <page>/index.md, a plain-markdown mirror that llms.txt links to.
 [mediaTypes."text/markdown"]
@@ -271,39 +241,29 @@ indexName = "fission"
 [menu]
 [[menu.main]]
 name = "Docs"
-url = "/docs/"
-pre = "<i class='fas fa-book'></i>"
+pageRef = "/docs"
 weight = 10
 [[menu.main]]
-name = "Blog"
-url = "/blog/"
-pre = "<i class='fas fa-blog'></i>"
+name = "Examples"
+pageRef = "/examples"
 weight = 11
 [[menu.main]]
 name = "Environments"
-url = "/environments/"
-pre = "<i class='fas fa-store'></i>"
+pageRef = "/environments"
 weight = 12
 [[menu.main]]
-name = "Examples"
-url = "/examples/"
-pre = "<i class='fas fa-certificate'></i>"
+name = "Blog"
+pageRef = "/blog"
 weight = 13
 [[menu.main]]
-name = "GitHub"
-url = "https://github.com/fission"
-pre = "<i class='fab fa-github'></i>"
+name = "Support"
+pageRef = "/support"
 weight = 14
 [[menu.main]]
-name = "Slack"
-url = "/slack"
-pre = "<i class='fab fa-slack'></i>"
+name = "GitHub"
+url = "https://github.com/fission/fission"
+pre = "<i class='fab fa-github' aria-hidden='true'></i> "
 weight = 15
-[[menu.main]]
-name = "Support"
-url = "/support/"
-pre = "<i class='fas fa-briefcase'></i>"
-weight = 16
 
 [[module.mounts]]
 source = "static"

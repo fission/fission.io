@@ -1,73 +1,23 @@
-{{ $cover := and
-    (.HasShortcode "blocks/cover")
-    (not .Site.Params.ui.navbar_translucent_over_cover_disable)
--}}
-{{ $baseURL := urls.Parse $.Site.Params.Baseurl -}}
-
-<nav class="td-navbar js-navbar-scroll
-            {{- if $cover }} td-navbar-cover {{- end }}
-            {{- if .IsHome }} td-navbar-home {{- end }}" data-bs-theme="dark">
-<div class="container-fluid flex-column flex-md-row">
-  <a class="navbar-brand" href="{{ .Site.Home.RelPermalink }}">
-	<img src="/images/fission-white-logo.png" height="32" class="d-inline-block align-top" alt="">
-    <!-- {{- /**/ -}}
-    <span class="navbar-brand__logo navbar-logo">
-      {{- if ne .Site.Params.ui.navbar_logo false -}}
-        {{ with resources.Get "icons/logo.svg" -}}
-          {{ ( . | minify).Content | safeHTML -}}
+<nav class="td-navbar" data-bs-theme="dark" aria-label="Main">
+  <div class="td-navbar-container container-fluid">
+    <a class="navbar-brand" href="{{ site.Home.RelPermalink }}">
+      <img src="/images/fission-white-logo.png" width="125" height="42" alt="Fission home">
+    </a>
+    <div class="td-navbar__main td-navbar-nav-scroll" id="main_navbar">
+      <button class="scroll-indicator scroll-left" aria-label="Scroll menu left" type="button"></button>
+      <ul class="navbar-nav">
+        {{ range site.Menus.main -}}
+          {{ $active := and .Page (or (eq .Page $) ($.IsDescendant .Page)) -}}
+          <li class="nav-item">
+            <a class="nav-link{{ if $active }} active{{ end }}" href="{{ .URL }}"
+              {{- if $active }} aria-current="{{ if eq .Page $ }}page{{ else }}location{{ end }}"{{ end }}>
+              {{ .Pre }}{{ .Name }}
+            </a>
+          </li>
         {{ end -}}
-      {{ end -}}
-    </span>
-    {{- /**/ -}}
-    <span class="navbar-brand__name">
-      {{- .Site.Title -}}
-    </span>
-    {{- /**/ -}} -->
-  </a>
-  <div class="td-navbar-nav-scroll ms-md-auto" id="main_navbar">
-    <ul class="navbar-nav">
-      {{ $p := . -}}
-      {{ range .Site.Menus.main -}}
-      <li class="nav-item">
-        {{ $active := or ($p.IsMenuCurrent "main" .) ($p.HasMenuCurrent "main" .) -}}
-        {{ $href := "" -}}
-        {{ with .Page -}}
-          {{ $active = or $active ( $.IsDescendant .) -}}
-          {{ $href = .RelPermalink -}}
-        {{ else -}}
-          {{ $href = .URL | relLangURL -}}
-        {{ end -}}
-        {{ $isExternal := ne $baseURL.Host (urls.Parse .URL).Host -}}
-        <a {{/**/ -}}
-          class="nav-link {{- if $active }} active {{- end }}" {{/**/ -}}
-          href="{{ $href }}"
-          {{- if $isExternal }} target="_blank" rel="noopener" {{- end -}}
-        >
-            {{- .Pre -}}
-            <span>{{ .Name }}</span>
-            {{- .Post -}}
-        </a>
-      </li>
-      {{ end -}}
-      {{ if .Site.Params.versions -}}
-      <li class="nav-item dropdown d-none d-lg-block">
-        {{ partial "navbar-version-selector.html" . -}}
-      </li>
-      {{ end -}}
-      {{ if (gt (len .Site.Home.Translations) 0) -}}
-      <li class="nav-item dropdown d-none d-lg-block">
-        {{ partial "navbar-lang-selector.html" . -}}
-      </li>
-      {{ end -}}
-      {{ if .Site.Params.ui.showLightDarkModeMenu -}}
-      <li class="td-light-dark-menu nav-item dropdown">
-        {{ partial "theme-toggler" . }}
-      </li>
-      {{ end -}}
-    </ul>
+      </ul>
+      <button class="scroll-indicator scroll-right" aria-label="Scroll menu right" type="button"></button>
+    </div>
+    <div class="td-navbar__search">{{ partial "search-input.html" . }}</div>
   </div>
-  <div class="d-none d-lg-block">
-    {{ partial "search-input.html" . }}
-  </div>
-</div>
 </nav>
