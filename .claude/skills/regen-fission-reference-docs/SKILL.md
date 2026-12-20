@@ -16,7 +16,9 @@ When a Fission release changes CLI commands/flags or CRD schemas, the reference 
 |---|---|
 | `content/en/docs/reference/fission-cli/*.md` | Regenerated from the `fission` binary's built-in help |
 | `content/en/docs/reference/crd-reference.md` | Regenerated from the CRD schemas at the release tag |
-| `content/en/docs/reference/metrics-reference.md` | Also auto-generated — do not hand-edit |
+
+Check `metrics-reference.md` separately against the metric definitions in `pkg/**/metrics.go`.
+Update the page by hand when those definitions change.
 
 ## When they appear
 
@@ -44,5 +46,4 @@ Do not skip staging untracked `??` files; a new subcommand page left unstaged me
 ## Red Flags — Stop
 
 - About to open a separate PR for just reference-doc regeneration → fold it into the release branch instead.
-- `metrics-reference.md` appears in your diff with hand-authored edits → revert and regenerate from the binary.
 - Untracked `?? fission_*_*.md` files are not staged → a new subcommand is missing from the published docs.

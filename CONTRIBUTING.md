@@ -53,7 +53,9 @@ Go is needed because the [Docsy](https://www.docsy.dev) theme is loaded as a Hug
 - **One sentence per line** in Markdown — rendering is identical, but diffs and reviews become per-sentence.
 - **Diagrams** are written as Mermaid code fences and follow the site's color/width conventions.
 - **Moving or renaming a page?** Add a redirect in `netlify.toml` so inbound links keep working.
-- Auto-generated reference pages (`docs/reference/fission-cli/*`, `crd-reference.md`, `metrics-reference.md`) are regenerated from the Fission codebase — don't hand-edit them.
+- Auto-generated reference pages (`docs/reference/fission-cli/*` and `crd-reference.md`) come from the Fission codebase.
+Do not edit these pages by hand.
+- Update `metrics-reference.md` from the metric definitions in the Fission source code.
 
 Detailed conventions (design system, Mermaid diagram rules, page skeletons, SEO rules) live in [`.claude/resources/`](.claude/resources/), and [`CLAUDE.md`](CLAUDE.md) gives AI coding assistants the same guidance.
 
