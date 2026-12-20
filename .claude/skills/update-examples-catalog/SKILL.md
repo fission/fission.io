@@ -38,6 +38,15 @@ Key points:
 - `link` must point into the `fission/examples` repo — do not link elsewhere.
 - Keep `description` to one sentence — the cards clamp long text.
 
+## Facet filters (Trigger / Level)
+
+Use the group or example language for the Language filter.
+The Trigger and Level filters match complete tags in `TAG_FACETS` in `assets/js/catalog.js`.
+Add new tags to the matching list.
+For a new filter option, also add its label to `layouts/shortcodes/catalog.html`.
+Tags without a filter remain searchable.
+Keep these rules separate from the generated JSON.
+
 ## Logos
 
 Use the `optimize-svg` skill for logo SVG optimization.

@@ -27,7 +27,8 @@ New top-level sections must slot into this learning path, not append at the end.
 ## Catalog pages (environments, examples)
 
 Hugo uses `layouts/shortcodes/catalog.html` to render both catalogs from `static/data/*.json`.
-The filters in `assets/js/catalog.js` use the `q` and `language` URL parameters.
+The filters in `assets/js/catalog.js` use `q` for search and repeated `language`, `trigger` and `level` URL parameters for selections.
+The environments page uses `builder=1` to show only runtime images with a builder.
 
 - Keep on any change: search box, language filter, live results count (`aria-live="polite"`), empty-state messages.
 - Style hooks are the `.env-card*` / `.example-card*` / `.catalog-*` SCSS namespaces, **no inline styles**.

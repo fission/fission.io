@@ -9,15 +9,30 @@
 <div data-catalog="{{ $items }}">
   <form class="catalog-toolbar" hidden role="search" aria-label="Filter {{ $items }}">
     <input type="search" class="form-control" placeholder="Search {{ $items }}…" aria-label="Search {{ $items }}" name="q">
-    <select class="form-select" name="language" aria-label="Filter by language">
-      <option value="">All languages</option>
+    <button class="btn btn-outline-primary" type="reset">Clear filters</button>
+    <fieldset class="catalog-facets">
+      <legend>Language</legend>
       {{ range $groups }}
         {{ if index . $items }}
-          <option value="{{ or .language .name }}">{{ or .displayName .language .name }}</option>
+          <label><input class="visually-hidden" type="checkbox" name="language" value="{{ or .language .name }}"><span>{{ or .displayName .language .name }}</span></label>
         {{ end }}
       {{ end }}
-    </select>
-    <button class="btn btn-outline-primary" type="reset">Clear filters</button>
+    </fieldset>
+    {{ if $examples }}
+      {{ range $name := slice "Trigger" "Level" }}
+        <fieldset class="catalog-facets">
+          <legend>{{ $name }}</legend>
+          {{ range cond (eq $name "Trigger") (slice "HTTP" "Message Queue" "WebSocket") (slice "Starter" "Application" "Spec") }}
+            <label><input class="visually-hidden" type="checkbox" name="{{ lower $name }}" value="{{ . }}"><span>{{ . }}</span></label>
+          {{ end }}
+        </fieldset>
+      {{ end }}
+    {{ else }}
+      <fieldset class="catalog-facets">
+        <legend>Images</legend>
+        <label><input class="visually-hidden" type="checkbox" name="builder" value="1"><span>Has builder image</span></label>
+      </fieldset>
+    {{ end }}
   </form>
   <p class="catalog-count" role="status" aria-live="polite"></p>
   <div class="row">
@@ -33,7 +48,7 @@
           </div>
           <div class="row">
             {{ range .examples }}
-              <div class="col-xl-3 col-lg-4 col-md-6 col-12 my-2" data-item="{{ .language }}" data-tags="{{ delimit $group.tags " " }}">
+              <div class="col-xl-3 col-lg-4 col-md-6 col-12 my-2" data-item="{{ .language }}" data-tags="{{ delimit (append .tags $group.tags) "|" }}">
                 <a class="example-card" href="{{ .link }}" target="_blank" rel="noopener">
                   <div class="example-card__top">
                     <img src="{{ or (index $logos (default "" .language)) $group.logo }}" alt="" width="28" height="28" loading="lazy" decoding="async">
@@ -67,7 +82,7 @@
             </div>
             <div class="env-card__body">
               {{ range .images }}
-                <div class="env-card__pair" data-item="" data-tags="{{ $name }}">
+                <div class="env-card__pair" data-item="" {{ if .builder }}data-builder{{ end }} data-tags="{{ $name }}">
                   {{ with .main }}<a class="env-badge" href="https://github.com/fission/environments/pkgs/container/{{ . }}" target="_blank" rel="noopener">{{ . }}</a>{{ end }}
                   {{ if and .main .builder }}<span class="fa fa-exchange-alt" aria-label="Runtime and builder"></span>{{ end }}
                   {{ with .builder }}<a class="env-badge" href="https://github.com/fission/environments/pkgs/container/{{ . }}" target="_blank" rel="noopener">{{ . }}</a>{{ end }}
