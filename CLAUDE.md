@@ -5,19 +5,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 Source for [fission.io](https://fission.io), the marketing/docs site for the Fission serverless platform.
-It is a [Hugo](https://gohugo.io) static site using the [Docsy](https://github.com/google/docsy) theme, deployed to Netlify.
+It is a [Hugo](https://gohugo.io) static site using the [Docsy](https://github.com/docsy/docsy) theme, deployed to Netlify.
 This repo contains **no Fission product code** — that lives at https://github.com/fission/fission.
 Work here is almost always content edits (Markdown under `content/en/`), template/asset tweaks (`layouts/`, `assets/scss/`, `static/`), or release-version bumps in `config.toml`.
 
 ## Build, serve, and deploy
 
-- `npm install` — install PostCSS toolchain (autoprefixer for the Docsy theme).
-- `hugo server` — local preview on http://localhost:1313/.
-- `./build.sh` — what Netlify runs (`hugo --minify --printPathWarnings --gc`).
-- Netlify pins the exact `HUGO_VERSION` (extended) and `GO_VERSION` in `netlify.toml` — treat that file as the source of truth and match it locally; Hugo behavior differs across versions, so don't assume the latest works.
-- **Local Homebrew Hugo breaks this build.** Hugo 0.158+ wraps the PostCSS pipeline in Node's permission model with a restricted filesystem scope, so `hugo --minify` hangs/fails. Use the `netlify.toml`-pinned Hugo (not the Homebrew one); see the `verify-hugo-docsy-build` skill.
-- The Docsy theme is pulled as a **Hugo Module** via `go.mod` (`github.com/google/docsy`), not a git submodule.
-The `.gitmodules` file is empty and the `git submodule update` line in `CONTRIBUTING.md` is stale — ignore it.
+- `npm ci` installs Dart Sass, the local Lato font, Bootstrap, and Font Awesome.
+- `npm run serve` starts the local preview on http://localhost:1313/.
+- `./build.sh` runs the production build with the versions from `netlify.toml` and `.nvmrc`.
+- Docsy is a Hugo Module (`github.com/docsy/docsy/theme`).
+After a theme update, run `hugo mod tidy`, `hugo mod npm pack`, then `npm install` to refresh the npm workspace and lockfile.
 - There are no unit tests. CI (`.github/workflows/main.yml`) runs reviewdog misspell + languagetool on changed `*.md` files only.
 
 ## Content architecture

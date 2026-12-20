@@ -1,7 +1,13 @@
 {
+  "workspaces": [
+    "packages/hugoautogen"
+  ],
+  "scripts": {
+    "serve": "hugo server",
+    "hugo": "hugo"
+  },
   "devDependencies": {
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.5.14",
-    "postcss-cli": "^11.0.0"
+    "@fontsource/lato": "5.3.1",
+    "sass-embedded": "1.106.1"
   }
 }

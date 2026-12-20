@@ -1,0 +1,18 @@
+{{/* Docsy 0.18.1 assumes two search boxes. Initialize only the boxes present. */}}
+{{ with .Site.Params.search.algolia -}}
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@3.9.0/dist/umd/index.js"
+  integrity="sha512-88MvftlHa0v7odRECMfSOg2XjedcNcnF8jTzDgyrgzi5Qpf1Dq5vVxO49vlseushr7kVXCriGKNF4rJobckTpw=="
+  crossorigin="anonymous" ></script>
+<script type="text/javascript">
+if (typeof docsearch === 'function') {
+  for (const container of document.querySelectorAll('.td-search--algolia')) {
+    docsearch({
+      container,
+      appId: {{ .appId }},
+      apiKey: {{ .apiKey }},
+      indexName: {{ .indexName }},
+    });
+  }
+}
+</script>
+{{ end -}}

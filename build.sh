@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-echo "Npm install"
-npm install
+npm ci --ignore-scripts --no-audit --no-fund
+export PATH="$PWD/node_modules/.bin:$PATH"
 
 echo "Running hugo"
 # Deploy previews and branch deploys must emit their own domain in absolute
