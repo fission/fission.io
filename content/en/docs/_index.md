@@ -1,34 +1,31 @@
 ---
-title: "Fission"
+title: "Kubernetes serverless documentation"
 linkTitle: Docs
 weight: 20
+no_list: true
 description: >
-  Serverless Functions for Kubernetes
+  Learn how to deploy, trigger and monitor serverless functions on Kubernetes with Fission.
 ---
 
 ## What is Fission?
 
-Fission is a fast, open source serverless framework for Kubernetes with a focus on developer productivity and high performance.
-You write a function in your language of choice, and Fission runs it on Kubernetes without you building containers or managing deployments.
-Docker and Kubernetes are abstracted away under normal operation, though you can use both to extend Fission when you need to.
+Fission is an open source framework for running functions on Kubernetes.
+You supply the code and choose a language runtime.
+Fission manages the pods that run the function.
 
-Fission keeps a pool of warm containers ready, so functions typically cold-start in around 100msec.
-It supports NodeJS, Python, Go, Ruby, PHP, Bash, and any custom container image, with language-specific runtimes isolated in components called _environments_.
+[Run your first Python function](/docs/getting-started/) or [browse examples by language](/examples/).
 
 ## Learning path
 
-These docs are organized as a path from your first function to production operation.
-Follow them in order, or jump to the section you need.
-
-- **[Getting Started]({{% ref "/docs/getting-started/_index.md" %}})** — install Fission and run your first function in five minutes.
-- **[Concepts]({{% ref "/docs/concepts/_index.md" %}})** — the mental model: functions, environments, packages, and triggers, and how they fit together.
-- **[Installation]({{% ref "/docs/installation/_index.en.md" %}})** — production installs, managed-cluster options, authentication, and installing without Helm.
-- **[Usage]({{% ref "/docs/usage/_index.en.md" %}})** — task guides for building functions in each language, wiring triggers, observability, and shipping with specs.
-- **[Architecture]({{% ref "/docs/architecture/_index.md" %}})** — how the router, executor, builder, and other components work together inside the cluster.
-- **[Reference]({{% ref "/docs/reference/_index.md" %}})** — generated reference for the Fission CLI, custom resources, metrics, and a glossary of terms.
+- [Concepts](/docs/concepts/) explains functions, environments, packages and triggers.
+- [Architecture](/docs/architecture/) shows how the router, executor and builder work together.
+- [Installation](/docs/installation/) covers Helm, managed clusters and offline installations.
+- [Usage guides](/docs/usage/) cover language runtimes, event triggers, logs and deployment.
+- [Troubleshooting](/docs/trouble-shooting/) helps you diagnose common problems.
+- [Reference](/docs/reference/) lists CLI commands, custom resources and metrics.
+- [Release notes](/docs/releases/) describe changes and upgrade steps.
 
 ## Examples and community
 
-Browse ready-to-run functions in the [Fission Examples repo](https://github.com/fission/examples/).
-Have a question or want to contribute?
-[Join the Fission Slack](/slack).
+[Compare Fission with other serverless frameworks](/docs/concepts/comparison/),
+[contribute to the project](/docs/contributing/) or [ask the community on Slack](/slack).

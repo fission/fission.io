@@ -57,22 +57,22 @@ This two-phase model — generic pod first, specialize on demand — is what mak
 
 Fission ships environments for these languages, and you can build a custom environment for anything else:
 
-{{< tabs >}}
-{{< tab "Interpreted" >}}
+{{< tabpane text=true >}}
+{{% tab "Interpreted" %}}
 - NodeJS
 - Python
 - Ruby
 - PHP
 - Bash
-{{< /tab >}}
-{{< tab "Compiled" >}}
+{{% /tab %}}
+{{% tab "Compiled" %}}
 - Go
 - Java (JVM)
-{{< /tab >}}
-{{< tab "Custom" >}}
+{{% /tab %}}
+{{% tab "Custom" %}}
 - Any container image that implements the Fission environment HTTP interface.
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 See [Language environments]({{% ref "/docs/usage/languages/" %}}) for per-language setup and entry-point signatures.
 To build a runtime for a language Fission does not ship, see [Building a Custom Environment]({{% ref "/docs/usage/function/building-environment.en.md" %}}).

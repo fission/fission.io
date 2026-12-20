@@ -136,24 +136,24 @@ def load_v2(specialize_info):
 
 Compiled languages follow the same contract but differ in *how* they load code:
 
-{{< tabs "runtime-styles" >}}
-{{< tab "Interpreted (Python, Node.js, Ruby, PHP)" >}}
+{{< tabpane text=true >}}
+{{% tab "Interpreted (Python, Node.js, Ruby, PHP)" %}}
 The server and the user function run in the **same process**.
 Specialize imports the user module and keeps a reference to the function.
 This is the simplest model and the best starting point for a new language.
-{{< /tab >}}
-{{< tab "Plugin (Go)" >}}
+{{% /tab %}}
+{{% tab "Plugin (Go)" %}}
 The builder compiles the user code into a Go **plugin** (`.so`).
 At specialize time the server calls `plugin.Open` and `plugin.Lookup` to resolve the exported symbol, then dispatches requests to it.
 The plugin must be built with the exact same Go toolchain as the runtime.
-{{< /tab >}}
-{{< tab "Separate process (Rust)" >}}
+{{% /tab %}}
+{{% tab "Separate process (Rust)" %}}
 The builder compiles the user code into a **standalone server binary**.
 The runtime ships only a small **supervisor** that, at specialize time, spawns the function binary on an internal port and reverse-proxies all requests to it.
 If the function process exits, the supervisor exits too so the pod is replaced.
 This keeps the runtime image tiny and isolates user code.
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 ## The builder contract
 
@@ -181,8 +181,8 @@ flowchart TB
 The build script is short and language-specific.
 Examples from the shipped environments:
 
-{{< tabs "builder-scripts" >}}
-{{< tab "Python" >}}
+{{< tabpane text=true >}}
+{{% tab "Python" %}}
 ```sh
 #!/bin/sh
 set -euxo pipefail
@@ -192,16 +192,16 @@ fi
 cp -r ${SRC_PKG} ${DEPLOY_PKG}
 ```
 Dependencies are installed next to the source, then the whole tree is copied so the runtime can add it to `sys.path`.
-{{< /tab >}}
-{{< tab "Node.js" >}}
+{{% /tab %}}
+{{% tab "Node.js" %}}
 ```sh
 #!/bin/sh
 cd ${SRC_PKG}
 npm install && cp -r ${SRC_PKG} ${DEPLOY_PKG}
 ```
 `npm install` populates `node_modules/`, then the tree (now with dependencies) is copied to the deploy package.
-{{< /tab >}}
-{{< tab "Go" >}}
+{{% /tab %}}
+{{% tab "Go" %}}
 ```sh
 #!/bin/bash
 set -eux
@@ -209,8 +209,8 @@ set -eux
 go build -buildmode=plugin -o ${DEPLOY_PKG} .
 ```
 Go compiles the source into a plugin written directly into the deploy package.
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 In your environment repo the build script (often `build.sh` or `defaultBuildCmd`) is copied into the builder image and marked executable:
 

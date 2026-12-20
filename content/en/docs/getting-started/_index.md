@@ -1,20 +1,15 @@
 ---
-title: "Getting Started"
+title: "Run your first function on Kubernetes"
 linkTitle: "Getting Started"
 weight: 1
 description: >
-  Your first Fission function in 5 minutes.
+  Install Fission on Kubernetes, deploy a Python function and test it with the CLI and an HTTP request.
 ---
 
-**This guide takes you from an empty Kubernetes cluster to a running serverless function in about five minutes.**
-You will install Fission, create a Python environment, write a one-line function, and call it two ways.
-
-This is the single happy path.
-For production installs, alternative service types, and air-gapped options, see the [Installation deep dive]({{% ref "/docs/installation/_index.en.md" %}}).
+This guide takes about five minutes on a running cluster.
+For production settings or an offline installation, see the [installation guide](/docs/installation/).
 
 ## Prerequisites
-
-You need three things on your machine and one cluster to deploy into.
 
 - A **Kubernetes cluster** running **1.32 or higher**.
   A local cluster from [kind](https://kind.sigs.k8s.io/), [minikube](https://minikube.sigs.k8s.io/), or Docker Desktop works fine for this walkthrough.
@@ -66,8 +61,8 @@ kubectl get pods -n fission
 The `fission` CLI is how you create environments, functions, and triggers.
 Pick the asset that matches your CPU architecture: `arm64` on Apple Silicon and ARM Linux, `amd64` on Intel/AMD.
 
-{{< tabs "fission-cli-install" >}}
-{{< tab "MacOS" >}}
+{{< tabpane text=true >}}
+{{% tab "macOS" %}}
 
 ```sh
 # Apple Silicon (M1/M2/M3)
@@ -79,8 +74,8 @@ curl -Lo fission https://github.com/fission/fission/releases/download/{{% releas
     && chmod +x fission && sudo mv fission /usr/local/bin/
 ```
 
-{{< /tab >}}
-{{< tab "Linux" >}}
+{{% /tab %}}
+{{% tab "Linux" %}}
 
 ```sh
 # amd64
@@ -92,8 +87,8 @@ curl -Lo fission https://github.com/fission/fission/releases/download/{{% releas
     && chmod +x fission && sudo mv fission /usr/local/bin/
 ```
 
-{{< /tab >}}
-{{< /tabs >}}
+{{% /tab %}}
+{{< /tabpane >}}
 
 Verify the install.
 The client and server versions should both report {{< release-version >}}.
@@ -130,7 +125,7 @@ fission environment create --name python --image ghcr.io/fission/python-env
 
 ## Step 4: Write your function
 
-Save the following one line as `hello.py`.
+Save this code as `hello.py`.
 
 ```python
 def main():
