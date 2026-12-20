@@ -974,6 +974,7 @@
         "description": "Fire-and-forget webhook processing with retries, dead-letter queue inspect and redrive, and result destinations.",
         "link": "https://github.com/fission/examples/tree/main/miscellaneous/async-invocation",
         "tags": [
+          "webhook",
           "async",
           "dlq"
         ],
@@ -984,6 +985,7 @@
         "description": "Producer and two consumers on a built-in durable topic with fission topic publish and peek, no external broker.",
         "link": "https://github.com/fission/examples/tree/main/miscellaneous/eventing-topics",
         "tags": [
+          "message queue trigger",
           "eventing",
           "topics"
         ],
